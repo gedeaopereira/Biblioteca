@@ -17,6 +17,7 @@ $(document).ready(function() {
         cmd = "logout";
         Logout();
     });
+
     $("#Tabela_Fipe").click(function() {
         cmd = "Tabela_Fipe";
         Navegacao();
