@@ -1,4 +1,5 @@
 <?php
+require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/models/conn.php');
 
 class Usuario
 {
@@ -7,12 +8,17 @@ class Usuario
     private $senha;
     private $endereco;
 
-    public function __construct($cpf, $nome, $senha, $endereco)
+    public function __construct()
     {
-        $this->cpf = $cpf;
-        $this->nome = $nome;
-        $this->senha = $senha;
-        $this->endereco = $endereco;
+    }
+
+    public function login()
+    {
+        $where = 'cpf = ? and senha = ?';
+        $params = array($this->cpf, $this->senha);
+        return (new Banco('usuario1'))
+            ->select($where, $params, null, null, null)
+            ->fetch();
     }
 
     public function getCpf()

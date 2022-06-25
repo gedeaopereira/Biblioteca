@@ -1,0 +1,28 @@
+#Caregando {
+    display: none;
+    position: fixed;
+    z-index: 99999999;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(7, 68, 51, 0.4);
+    text-align: center;
+    padding-top: 100px;
+}
+
+#Caregando img {
+    width: 350px;
+    padding-top: 20vh;
+}
+
+select option[disabled] {
+    display: none;
+}
+
+#MensagemRetorno {
+    z-index: 1052;
+}
+
+#Fail {
+    padding-left: 20px;
+    color: #f00;
+}

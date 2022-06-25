@@ -1,0 +1,66 @@
+<?php
+
+class Banco
+{
+
+    private $serverName = "localhost:3307";
+    private $username = "root";
+    private $password = "";
+    private $database = "sistemabiblioteca";
+    private $table = "";
+    private $conn = null;
+
+    public function __construct($table = null)
+    {
+        $this->table = $table;
+        try {
+            $this->conn = new PDO("mysql:host=$this->serverName;dbname=$this->database", $this->username, $this->password);
+            $this->conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+            return true;
+        } catch (PDOException $e) {
+            $erro = $e;
+            return $erro;
+        }
+    }
+
+
+    public function close()
+    {
+        $this->conn = null;
+    }
+
+    public function execute($query, $params = [])
+    {
+        try {
+            $stmt = $this->conn->prepare($query);
+            $stmt->execute($params);
+            return $stmt;
+        } catch (PDOException $e) {
+            print_r($e);
+            return $e;
+        }
+    }
+
+    public function insert($values)
+    {
+        $fields = array_keys($values);
+        $binds = array_pad([], count($fields), '?');
+
+        $query = 'INSERT INTO ' . $this->table . '(' . implode(',', $fields) . ') values (' . implode(',', $binds) . ')';
+
+        $this->execute($query, array_values($values));
+
+        return $this->conn->lastInsertId();
+    }
+
+    public function select($where = null, $params = [], $order = null, $limit = null)
+    {
+        $where = strlen($where) ? ' where ' . $where : '';
+        $order = strlen($order) ? ' order by ' . $order : '';
+        $limit = strlen($order) ? ' limit ' . $order : '';
+
+        $query = 'select * from ' . $this->table . '' . $where . '' . $order . '' . $limit;
+
+        return $this->execute($query, $params);
+    }
+}
