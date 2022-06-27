@@ -24,16 +24,16 @@ $(document).ready(function() {
     });
 });
 
-$(document).on('keydown', '[data-mask-for-cpf]', function(e) {
+// $(document).on('keydown', '[data-mask-for-cpf]', function(e) {
 
-    var digit = e.key.replace(/\D/g, '');
+//     var digit = e.key.replace(/\D/g, '');
 
-    var value = $(this).val().replace(/\D/g, '');
+//     var value = $(this).val().replace(/\D/g, '');
 
-    var size = value.concat(digit).length;
+//     var size = value.concat(digit).length;
 
-    $(this).mask('000.000.000-00');
-});
+//     $(this).mask('000.000.000-00');
+// });
 
 function Login() {
     cpf = null;
@@ -128,4 +128,9 @@ function MensagemRetorno(Titulo, Texto) {
 function normalise(term) {
     // Simplifies diacritic characters, accents, and casing
     return term.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
+
+function openCatalogoLivros() {
+    let c_url = url + "views/livro/Lista.php";
+    $("main").load(c_url);
 }
