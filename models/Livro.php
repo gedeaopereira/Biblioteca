@@ -3,15 +3,15 @@ require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/models/conn.php');
 
 class Livro
 {
-    private $codigo;
-    private $titulo;
-    private $ano;
-    private $editora;
-    private $edicao;
-    private $genero;
-    private $autor_codigo;   
+    public $codigo;
+    public $titulo;
+    public $ano;
+    public $editora;
+    public $edicao;
+    public $genero;
+    public $autor_codigo;   
 
-    public function __construct($codigo,$titulo,$ano,$editora,$edicao,$genero,$autor_codigo)
+    public function __construct($codigo,$titulo,$ano,$editora,$edicao,$genero,$autor)
     {
         $this->codigo = $codigo;
         $this->titulo = $titulo;
@@ -19,8 +19,27 @@ class Livro
         $this->editora = $editora;
         $this->edicao = $edicao;
         $this->genero = $genero;
-        $this->autor_codigo = $autor_codigo;
+        $this->autor = $autor;
     }
+
+    public static function fetchAll() {
+        $table = 'livro l join autor a on l.autor_codigo = a.codigo';
+        $livros_array = (new Banco($table))->select()->fetchAll();
+        $livros = array();
+        foreach($livros_array as $livro) {
+            $livros[] = new Livro(
+                                $livro['codigo'],
+                                $livro['titulo'],   
+                                $livro['ano'],
+                                $livro['editora'],
+                                $livro['edicao'],
+                                $livro['genero'],
+                                $livro['nome']
+            );    
+        }
+
+        return $livros;
+    }   
 
     
 }
