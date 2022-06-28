@@ -3,22 +3,43 @@ require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/models/conn.php');
 
 class Usuario
 {
-    private $cpf;
-    private $nome;
-    private $senha;
-    private $endereco;
+    public $cpf;
+    public $nome;
+    public $senha;
+    public $endereco;
 
-    public function __construct()
+    public function __construct($cpf, $nome, $senha, $endereco)
     {
+        $this->cpf = $cpf;
+        $this->nome = $nome;
+        $this->senha = $senha;
+        $this->endereco = $endereco;
     }
 
-    public function login()
+    public static function login($cpf, $senha)
     {
-        $where = 'cpf = ? and senha = ?';
-        $params = array($this->cpf, $this->senha);
-        return (new Banco('usuario1'))
+        $usuario = self::getFromCpf($cpf);
+        if(! is_null($usuario) && $senha ==  $usuario->senha){
+            return $usuario;
+        }
+        return null;
+    }
+
+    public static function getFromCpf($cpf) {
+        $where = 'cpf = ?';
+        $params = array($cpf);
+        $usuario = (new Banco('usuario'))
             ->select($where, $params, null, null, null)
             ->fetch();
+        if($usuario) {
+            return new Usuario(
+                $usuario['cpf'],
+                $usuario['nome'],
+                $usuario['senha'],
+                $usuario['endereco'],
+            );
+        }
+        return null;
     }
 
     public function getCpf()

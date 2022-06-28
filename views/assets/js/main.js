@@ -7,9 +7,12 @@ $(document).ready(function() {
         setTimeout(() => $('.modal-backdrop').not('.modal-stack').css('z-index', zIndex - 1).addClass('modal-stack'));
     });
 
+    
+   
     $("#Login").submit(function(e) {
         e.preventDefault();
-        cmd = "login";
+        if(document.getElementById('login_como').value=='usuario') cmd = "login_usuario";
+        if(document.getElementById('login_como').value=='funcionario') cmd = "login_funcionario";
         Login();
     });
 
@@ -24,6 +27,8 @@ $(document).ready(function() {
     });
 });
 
+
+
 // $(document).on('keydown', '[data-mask-for-cpf]', function(e) {
 
 //     var digit = e.key.replace(/\D/g, '');
@@ -36,10 +41,9 @@ $(document).ready(function() {
 // });
 
 function Login() {
-    cpf = null;
-    Senha = null;
-    cpf = $("#cpf").val();
-    senha = $("#senha").val();
+    let cpf = $("#cpf").val();
+    let senha = $("#senha").val();
+    
     $.ajax({
         type: "POST",
         url: url + "/controllers/Login.php",
@@ -74,6 +78,21 @@ function Login() {
             $('#Caregando').css("display", "none");
         }
     });
+}
+
+function trocarLogin() {
+    
+    if(document.getElementById('login_como').value == 'usuario') {
+        document.getElementById('login_como').value = 'funcionario';
+        document.getElementById('title').textContent = 'Logar como Funcionario';
+        document.getElementById('link').textContent = 'Logar como Usuário';
+
+    } else {
+        document.getElementById('login_como').value = 'usuario';
+        document.getElementById('title').textContent = 'Logar como Usuário';
+        document.getElementById('link').textContent = 'Logar como Funcionário';
+
+    }   
 }
 
 function Logout() {

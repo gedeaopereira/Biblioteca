@@ -6,6 +6,7 @@
     <div class="container">
         <div class="row">
             <div class="col-6">
+                <h2 id="title" >Login como Usuário</h2>
                 <form id="Login">
                     <div class="form-group">
                         <label for="cpf">CPF</label>
@@ -15,11 +16,14 @@
                         <label for="senha">Senha</label>
                         <input type="senha" class="form-control" id="senha" placeholder="Senha">
                     </div>
-                    <button type="submit" id="Entrar" class="btn btn-success">Entrar</button><span id="Fail"></span>
-
+                    <input type="hidden" id="login_como" value="usuario">
+                    <button type="submit" id="Entrar" class="btn btn-success">Entrar</button>
+                    <span id="Fail"></span>
                 </form>
+                <a href="#" onclick="trocarLogin()" id="link" >Logar como Funcionario</a>
             </div>
         </div>
     </div>
+</body>
 
     <?php require_once('include/footer.php'); ?>

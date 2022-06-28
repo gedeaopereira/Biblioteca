@@ -16,14 +16,24 @@ if (isset($_POST['cmd'])) {
     $cmd = null;
 }
 
-if ($cmd == 'login') {
+if ($cmd == 'login_usuario') {
 
-    $usuario = new Usuario();
-    $usuario->setCpf($_POST['cpf']);
-    $usuario->setSenha($_POST['senha']);
+    $login = Usuario::login($_POST['cpf'], $_POST['senha']);
 
-    $login = $usuario->login();
+    if (isset($login)) {
+        if ($login) {
+            $_SESSION['login'] = $login;
+            header('Content-Type: application/json');
+            echo json_encode(true);
+        }else{
+            header('Content-Type: application/json');
+            echo json_encode(false);
+        }
+    }
+} else if ($cmd == 'login_funcionario') {
 
+    $login = Funcionario::login($_POST['cpf'], $_POST['senha']);
+    
     if (isset($login)) {
         if ($login) {
             $_SESSION['login'] = $login;
@@ -48,7 +58,6 @@ if ($cmd == 'login') {
 } else {
 
     $_COOKIE['titulo'] = 'Sistema de Bibliotecas';
-
     require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/views/include/header.php');
 
     require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/views/include/menu.php');
