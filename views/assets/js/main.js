@@ -118,10 +118,10 @@ function Logout() {
     });
 }
 
-function Navegacao() {
+function Navegacao(cmd) {
     $.ajax({
         type: "POST",
-        url: HomoProd,
+        url: url + "/controllers/Login.php",
         data: {
             cmd: cmd,
         },
@@ -129,7 +129,7 @@ function Navegacao() {
             $('#Caregando').css("display", "block");
         },
         success: function(data) {
-            $("#Principal").html(data);
+            $("#conteudo").html(data);
             $('#Caregando').css("display", "none");
         },
         error: function(request, jqXHR, textStatus, errorThrown) {

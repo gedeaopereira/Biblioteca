@@ -1,7 +1,12 @@
 <?php
-
 require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/models/Usuario.php');
 require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/models/Funcionario.php');
+
+$login = new Login();
+$login->index();
+class Login{
+
+public function index(){
 
 session_start();
 
@@ -15,6 +20,8 @@ if (isset($_POST['cmd'])) {
 } else {
     $cmd = null;
 }
+
+echo $cmd;
 
 if ($cmd == 'login_usuario') {
 
@@ -56,13 +63,22 @@ if ($cmd == 'login_usuario') {
 
     require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/views/include/footer.php');
 } else {
+    switch($cmd){
+        case 'livros':
+            require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/controllers/LivroController.php');
+            break;
+        
+        default: 
+            $_COOKIE['titulo'] = 'Sistema de Bibliotecas';
+            require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/views/include/header.php');
+        
+            require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/views/include/menu.php');
+        
+            require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/views/dashboard.php');
+        
+            require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/views/include/footer.php');
+    }
 
-    $_COOKIE['titulo'] = 'Sistema de Bibliotecas';
-    require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/views/include/header.php');
-
-    require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/views/include/menu.php');
-
-    require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/views/dashboard.php');
-
-    require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/views/include/footer.php');
+}
+}
 }

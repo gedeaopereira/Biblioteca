@@ -3,7 +3,7 @@
 class Banco
 {
 
-    private $serverName = "localhost:3307";
+    private $serverName = "localhost:3306";
     private $username = "root";
     private $password = "";
     private $database = "sistemabiblioteca";
@@ -53,14 +53,16 @@ class Banco
         return $this->conn->lastInsertId();
     }
 
-    public function select($where = null, $params = [], $order = null, $limit = null)
+    public function select($columns = [], $where = null, $params = [], $order = null, $limit = null)
     {
+        $columns = count($columns) > 0 ? implode(',', $columns) : '*';
         $where = strlen($where) ? ' where ' . $where : '';
         $order = strlen($order) ? ' order by ' . $order : '';
         $limit = strlen($order) ? ' limit ' . $order : '';
 
-        $query = 'select * from ' . $this->table . '' . $where . '' . $order . '' . $limit;
-
+        $query = 'select ' . $columns . ' from ' . $this->table . '' . $where . '' . $order . '' . $limit;
+        
         return $this->execute($query, $params);
     }
+
 }

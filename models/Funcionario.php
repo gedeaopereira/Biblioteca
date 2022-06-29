@@ -27,7 +27,7 @@ class Funcionario
         $where = 'cpf = ?';
         $params = array($cpf);
         $funcionario = (new Banco('funcionario'))
-            ->select($where, $params, null, null, null)
+            ->select(where: $where, params: $params)
             ->fetch();
         if($funcionario) {
             return new funcionario(

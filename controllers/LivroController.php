@@ -1,13 +1,46 @@
 <?php 
+require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/models/Livro.php');
 
-$_COOKIE['titulo'] = 'Lista de Livros';
+$controlLivro = new LivroController();
 
-require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/views/include/header.php');
+if (isset($_POST['cmd'])) {
+    $cmd = $_POST['cmd'];
+    switch($cmd) {
+        case 'livros':
+            $controlLivro->carregar();
+            break;
 
-require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/views/include/menu.php');
+        case 'listar':
+            if(isset($_POST['filtro'])){
+                $controlLivro->listar($_POST['filtro']);
+            } else {
+                $controlLivro->listar();
+            }
+            break;
+    }    
+} else {
+    $cmd = null;
+    $controlLivro->listar();
+}
 
-require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/views/livro/lista.php');
 
-require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/views/include/footer.php');
-    
+class LivroController{
+
+    public function carregar () {
+        require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/views/livro/Filtro.php');
+    }
+
+    public function listar ($data=null){
+        if(is_null($data)){
+            $livros = Livro::fetchAll();
+        } else {
+            $livros = Livro::filter($data);
+        }
+
+        $_COOKIE['livros'] = $livros;        
+        require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/views/livro/Lista.php');
+    }
+
+}
+
 ?>

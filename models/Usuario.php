@@ -29,7 +29,7 @@ class Usuario
         $where = 'cpf = ?';
         $params = array($cpf);
         $usuario = (new Banco('usuario'))
-            ->select($where, $params, null, null, null)
+            ->select(where: $where, params: $params)
             ->fetch();
         if($usuario) {
             return new Usuario(

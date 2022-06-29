@@ -23,8 +23,34 @@ class Livro
     }
 
     public static function fetchAll() {
+              # Join das tabelas livro e autor
+              $table = 'livro l join autor a on l.autor_codigo = a.codigo';
+              $livros_array = (new Banco($table))->select()->fetchAll();
+              $livros = array();
+              foreach($livros_array as $livro) {
+                  $livros[] = new Livro(
+                                      $livro['codigo'],
+                                      $livro['titulo'],   
+                                      $livro['ano'],
+                                      $livro['editora'],
+                                      $livro['edicao'],
+                                      $livro['genero'],
+                                      $livro['nome']
+                  );    
+              }
+      
+              return $livros;
+         }   
+
+    public static function filter($data) {
+        $where = '';
+        foreach($data as $key=>$value){
+            $where .= "$key like '%$value%' and ";
+        }      
+        $where .= ' l.codigo >= 0 ';
+        # Join das tabelas livro e autor
         $table = 'livro l join autor a on l.autor_codigo = a.codigo';
-        $livros_array = (new Banco($table))->select()->fetchAll();
+        $livros_array = (new Banco($table))->select(where: $where)->fetchAll();
         $livros = array();
         foreach($livros_array as $livro) {
             $livros[] = new Livro(
@@ -39,7 +65,6 @@ class Livro
         }
 
         return $livros;
-    }   
 
-    
+    }
 }
