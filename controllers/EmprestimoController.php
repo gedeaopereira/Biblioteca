@@ -1,0 +1,37 @@
+<?php 
+require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/models/Emprestimo.php');
+
+$controlEmp = new EmpController();
+
+if (isset($_POST['cmd'])) {
+    $cmd = $_POST['cmd'];
+    switch($cmd) {
+        case 'emprestimos':
+            $controlEmp->carregar();
+            break;
+
+        case 'listar':
+            $controlEmp->listar($_POST['cpf']);
+            break;
+    }    
+} else {
+    $cmd = null;
+}
+
+
+class EmpController{
+
+    public function carregar () {
+        require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/views/emprestimo/Principal.php');
+    }
+
+    public function listar ($cpf){
+        $emps = Emprestimo::getByCpf($cpf);
+
+        $_COOKIE['emps'] = $emps;        
+        require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/views/emprestimo/ListaEmprestimos.php');
+    }
+
+}
+
+?>

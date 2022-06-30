@@ -65,7 +65,9 @@ if ($cmd == 'login_usuario') {
         case 'livros':
             require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/controllers/LivroController.php');
             break;
-        
+        case 'emprestimos':
+            require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/controllers/EmprestimoController.php');
+            break;
         default: 
             $_COOKIE['titulo'] = 'Sistema de Bibliotecas';
             require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/views/include/header.php');

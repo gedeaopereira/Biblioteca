@@ -25,8 +25,7 @@
         <div class="form-group">
             <label for="autor">autor</label>
             <select type="autor" class="form-control" id="autor" multiple>
-                
-        </select>
+            </select>
         </div>    
 
         <button type="submit" id="Buscar" class="btn btn-success">Buscar</button>
