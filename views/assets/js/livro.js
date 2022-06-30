@@ -5,10 +5,6 @@ $(document).ready(function() {
         e.preventDefault();
         listar();
     });
-    $('#cadastro').submit(function(e) {
-        e.preventDefault();
-        cadastro();
-    });
 });
 
 

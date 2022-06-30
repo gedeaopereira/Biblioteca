@@ -2,8 +2,8 @@
 require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/models/Usuario.php');
 require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/models/Funcionario.php');
 
-$login = new Login();
-$login->index();
+$loginController = new Login();
+$loginController->index();
 class Login{
 
 public function index(){
@@ -21,12 +21,10 @@ if (isset($_POST['cmd'])) {
     $cmd = null;
 }
 
-echo $cmd;
 
 if ($cmd == 'login_usuario') {
 
     $login = Usuario::login($_POST['cpf'], $_POST['senha']);
-
     if (isset($login)) {
         if ($login) {
             $_SESSION['login'] = $login;

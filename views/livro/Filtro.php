@@ -36,10 +36,8 @@
 
 <div class="col-9">
     <div class="px-5 py-3">
-        <button class="btn btn-primary" onclick="cadastro()">Cadastrar</button>
     </div>
     <div class="listaLivro">
-        
     </div>
 </div>
 
