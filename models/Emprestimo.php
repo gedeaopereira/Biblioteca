@@ -1,5 +1,7 @@
 <?php
 require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/models/conn.php');
+require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/models/Livro.php');
+
 class Emprestimo
 {
     public $codigo;
@@ -7,18 +9,22 @@ class Emprestimo
     public $dataExpiracao;
     public $dataDevolucao;
     public $funcionarioCpf;
+    public $funcionarioNome;
     public $usuarioCpf;
+    public $livros;
 
 
     public function __construct(    
-        $codigo, $dataInicio, $dataExpiracao, $funcionarioCpf, $usuarioCpf, $dataDevolucao = null,
+        $codigo, $dataInicio, $dataExpiracao, $funcionarioCpf, $funcionarioNome, $usuarioCpf, $dataDevolucao = null, $livros = null
     )
     {
         $this->codigo = $codigo;
         $this->dataInicio = $dataInicio;
         $this->dataExpiracao = $dataExpiracao;
         $this->funcionarioCpf = $funcionarioCpf;
+        $this->funcionarioNome = $funcionarioNome;
         $this->usuarioCpf = $usuarioCpf;
+        $this->livros = $livros;
         $this->dataDevolucao = $dataDevolucao;
     }
 
@@ -28,6 +34,7 @@ class Emprestimo
         $emp = (new Banco('emprestimo'))
             ->select(where:$where, params:$params)
             ->fetch();
+ 
         if($emp) {
             return new Emp(
                 $emp['codigo'],
@@ -44,22 +51,33 @@ class Emprestimo
     public static function getByCpf($cpf) {
         $where = 'usuario_cpf = ?';
         $params = array($cpf);
-        $emps = (new Banco('emprestimo'))
+        $emps = (new Banco('emprestimo join funcionario on cpf = funcionario_cpf'))
             ->select(where:$where, params:$params)
             ->fetchAll();
         
         $result = array();
         foreach($emps as $emp) {
+            
+            $livros = Livro::getByEmprestimo($emp['codigo']);
             $result[] = new Emprestimo(
                 $emp['codigo'],
-                $emp['datainicio'],
-                $emp['dataexpiracao'],
+                new DateTime($emp['datainicio']),
+                new DateTime($emp['dataexpiracao']),
                 $emp['funcionario_cpf'],
+                $emp['nome'],
                 $emp['usuario_cpf'],
-                $emp['datadevolucao'],
+                $emp['datadevolucao'] == null ? null: new DateTime($emp['datadevolucao']),
+                $livros
             );
         }
         return $result;
+    }
+
+    public function getSituacao(){
+        $now = new DateTime();
+        if($this->dataDevolucao != null) return 'Finalizado';
+        else if ($now > $this->dataExpiracao) return 'Expirado';
+        else return 'Emprestado';
     }
 
 }

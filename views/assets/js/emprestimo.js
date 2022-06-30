@@ -21,8 +21,17 @@ function listar() {
            $('#Caregando').css("display", "none");
        },
        error: function(request, jqXHR, textStatus, errorThrown) {
-         
            $('#Caregando').css("display", "none");
        }
-   });   
+   })  .fail(function() {
+    alert( "error" );
+  });   
+}
+
+
+function toggleLivros(id) {
+    console.log(id);
+    let el = document.getElementById(id);
+    if(el.style.display=="none") el.style.display="inline"; 
+    else el.style.display="none"; 
 }

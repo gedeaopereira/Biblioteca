@@ -23,24 +23,24 @@ class Livro
     }
 
     public static function fetchAll() {
-              # Join das tabelas livro e autor
-              $table = 'livro l join autor a on l.autor_codigo = a.codigo';
-              $livros_array = (new Banco($table))->select()->fetchAll();
-              $livros = array();
-              foreach($livros_array as $livro) {
-                  $livros[] = new Livro(
-                                      $livro['codigo'],
-                                      $livro['titulo'],   
-                                      $livro['ano'],
-                                      $livro['editora'],
-                                      $livro['edicao'],
-                                      $livro['genero'],
-                                      $livro['nome']
-                  );    
-              }
-      
-              return $livros;
-         }   
+        # Join das tabelas livro e autor
+        $table = 'livro l join autor a on l.autor_codigo = a.codigo';
+        $livros_array = (new Banco($table))->select()->fetchAll();
+        $livros = array();
+        foreach($livros_array as $livro) {
+            $livros[] = new Livro(
+                                $livro['codigo'],
+                                $livro['titulo'],   
+                                $livro['ano'],
+                                $livro['editora'],
+                                $livro['edicao'],
+                                $livro['genero'],
+                                $livro['nome']
+            );    
+        }
+
+        return $livros;
+    }   
 
     public static function filter($data) {
         $where = '';
@@ -67,4 +67,28 @@ class Livro
         return $livros;
 
     }
+
+
+    public static function getByEmprestimo($codigo_emp) {
+        
+        
+        # Join das tabelas livroxemprestimo e livro
+        $table = 'livroxemprestimo le join livro l on le.livro_codigo = l.codigo join autor a on a.codigo = l.autor_codigo';
+        $livros_array = (new Banco($table))->select()->fetchAll();
+        $livros = array();
+        foreach($livros_array as $livro) {
+            $livros[] = new Livro(
+                                $livro['codigo'],
+                                $livro['titulo'],   
+                                $livro['ano'],
+                                $livro['editora'],
+                                $livro['edicao'],
+                                $livro['genero'],
+                                $livro['nome']
+            );    
+        }
+
+        return $livros;
+    }
+
 }

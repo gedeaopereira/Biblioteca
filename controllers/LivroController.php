@@ -28,6 +28,7 @@ class LivroController{
 
     public function carregar () {
         require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/views/livro/Filtro.php');
+        require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/views/livro/Cadastro.php');
     }
 
     public function listar ($data=null){
