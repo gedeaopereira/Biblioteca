@@ -61,14 +61,15 @@ class Banco
         $limit = strlen($order) ? ' limit ' . $order : '';
         $group = strlen($group) ? ' GROUP BY ' . $group : '';
 
-        $query = 'select ' . $columns . ' from ' . $this->table . '' . $where . '' . $order . '' . $limit .''. $group;
-        
+        $query = 'select ' . $columns . ' from ' . $this->table . '' . $where . '' . $order . '' . $limit . '' . $group;
+
         return $this->execute($query, $params);
     }
 
-    public function update($columns = [],  $values = [], $where = null, $params = []) {
+    public function update($columns = [],  $values = [], $where = null, $params = [])
+    {
         $update = array();
-        for($i = 0; $i< count($columns); $i++){
+        for ($i = 0; $i < count($columns); $i++) {
             $update[] = $columns[$i] . ' = ' . '\'' . $values[$i] . '\'';
         }
         $update = implode(',', $update);
@@ -78,4 +79,12 @@ class Banco
         return $this->execute($query, $params);
     }
 
+    public function remove($values)
+    {
+
+        $fields =  array_keys($values);
+
+        $query = 'DELETE FROM ' .  $this->table . ' where ' .  implode(" = ? and ", array_keys($values)) . " = ? ';'";
+        return $this->execute($query, array_values($values));
+    }
 }

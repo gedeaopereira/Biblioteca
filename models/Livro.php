@@ -25,7 +25,7 @@ class Livro
     public static function fetchAll()
     {
         # Join das tabelas livro e autor
-        $table = 'livro l join autor a on l.autor_codigo = a.codigo';
+        $table = 'autor a join livro l on l.autor_codigo = a.codigo';
         $livros_array = (new Banco($table))->select()->fetchAll();
         $livros = array();
         foreach ($livros_array as $livro) {
@@ -111,11 +111,11 @@ class Livro
         
         (new Banco($table))->insert($dados);
     }
-    public static function remover($id)
+    public static function remover($Dados)
     {
         $table = 'livro';
-        
-        (new Banco($table))->remove($id);
+       
+        (new Banco($table))->remove($Dados);
     }
     
 }

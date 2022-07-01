@@ -1,6 +1,6 @@
 $(document).ready(function () {
 
-    $('#cadastrarLivrobnt').on('click', function (e) {
+    $('.cadastrarLivrobnt').on('click', function (e) {
         $('#dadosLivroLabel').text('Cadastro de livro');
         $('#editora').val();
         $('#ano').val();
@@ -105,3 +105,31 @@ function Cadastrar() {
     });
 
 }
+$('.removerLivrobnt').on('click', function (e) {
+    $('.removerLivroComfirmarBnt').attr('codigo',$(this).attr('codigo')) ;
+    $('.tituloLivro').text($(this).attr('titulo'));
+});
+
+$('.removerLivroComfirmarBnt').on('click', function (e) {
+
+    let Dados = {};
+    Dados['codigo'] = $(this).attr('codigo');
+    $.ajax({
+        type: "POST",
+        url: url + "/controllers/LivroController.php",
+        data: { Dados: Dados, cmd: 'remover' },
+        beforeSend: function () {
+            $('#Caregando').css("display", "block");
+        },
+        success: function (response) {
+            $("#dadosLivro .fechar").click();
+            $('#conteudo').html(response);
+            $('#Caregando').css("display", "none");
+        },
+        error: function (request, jqXHR, textStatus, errorThrown) {
+
+            $('#Caregando').css("display", "none");
+        }
+    });
+
+});

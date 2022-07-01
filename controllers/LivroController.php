@@ -22,7 +22,7 @@ if (isset($_POST['cmd'])) {
             $controlLivro->cadastrar($_POST['Dados']);
             break;
         case 'remover':
-            $controlLivro->remover($_POST['codigo']);
+            $controlLivro->remover($_POST['Dados']);
             break;
     }
 } else {
@@ -80,10 +80,10 @@ class LivroController
         self::carregar();
     }
 
-    public function remover($codigo)
+    public function remover($Dados)
     {
 
-        Livro::remover($codigo);
+        Livro::remover($Dados);
 
         self::carregar();
     }

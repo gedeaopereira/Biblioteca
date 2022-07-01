@@ -1,7 +1,7 @@
 <?php $autor = $_COOKIE['autor']; ?>
 <div class="row shadow m-4 p-2">
     <div class="col m-3">
-        <button type="button" class="btn btn-success" data-bs-toggle="modal" id="cadastrarLivrobnt" data-bs-target="#dadosLivro">
+        <button type="button" class="btn btn-success cadastrarLivrobnt" data-bs-toggle="modal" id="" data-bs-target="#dadosLivro">
             Cadastrar
         </button>
     </div>
@@ -59,12 +59,12 @@
     <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="removerLivroLabel">Certeza que deseja remover o livro?</h5>
+                <h5 class="modal-title" id="removerLivroLabel">Certeza que deseja remover o livro "<span class="tituloLivro"></span>"?</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-success" data-bs-dismiss="modal">Cancelar</button>
-                <button id="removerLivroBnt" type="button" data-bs-dismiss="modal" class="btn btn-danger">Confirmar</button>
+                <button id="" type="button" data-bs-dismiss="modal" class="btn btn-danger removerLivroComfirmarBnt">Confirmar</button>
             </div>
         </div>
     </div>
@@ -101,8 +101,8 @@
                             <span><?php echo $livro->autor; ?></span>
                         </div>
                     </div>
-                    <a data-bs-toggle="modal" id="removerLivrobnt" data-bs-target="#removerLivro" class="btn btn-danger">Remover</a>
-                    <a data-bs-toggle="modal" id="editarLivrobnt" data-bs-target="#dadosLivro" class="btn btn-primary">Editar</a>
+                    <a data-bs-toggle="modal" titulo="<?php echo $livro->titulo ?>" codigo="<?php echo $livro->codigo ?>" data-bs-target="#removerLivro" class="btn btn-danger removerLivrobnt">Remover</a>
+                    <a data-bs-toggle="modal" data-bs-target="#dadosLivro" class="btn btn-primary editarLivrobnt">Editar</a>
                 </div>
             </div>
         </div>
