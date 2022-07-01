@@ -117,5 +117,24 @@ class Livro
        
         (new Banco($table))->remove($Dados);
     }
+
+    public static function getDisponiveis() {
+        $where = 'l.codigo not in (select livro_codigo from livroxemprestimo join emprestimo on codigo = emprestimo_codigo where datadevolucao is null)';        
+        $table = 'autor a join livro l on l.autor_codigo = a.codigo';
+        $livros_array = (new Banco($table))->select(where:$where)->fetchAll();
+        $livros = array();
+        foreach ($livros_array as $livro) {
+            $livros[] = new Livro(
+                $livro['codigo'],
+                $livro['titulo'],
+                $livro['ano'],
+                $livro['editora'],
+                $livro['edicao'],
+                $livro['genero'],
+                $livro['nome']
+            );
+        }        
+        return $livros;
+    }
     
 }
