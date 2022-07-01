@@ -91,7 +91,7 @@ class Emprestimo
         $where = 'codigo = ?';
         $params = array($this->codigo);
         $emp = (new Banco('emprestimo'))
-            ->update(columns: ['dataDevolucao'], values: [$dataDevolucao] where:$where, params:$params)
+            ->update(columns: ['dataDevolucao'], values: [$dataDevolucao], where:$where, params:$params)
             ->fetch();
     }
 
