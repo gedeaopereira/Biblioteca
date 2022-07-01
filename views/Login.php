@@ -9,6 +9,7 @@
                 <h2 id="title" >Login como Usuário</h2>
                 <form id="Login">
                     <div class="form-group">
+                    <i class="fa-solid fa-user"></i>
                         <label for="cpf">CPF</label>
                         <input type="text" class="form-control" id="cpf" placeholder="CPF" data-mask-for-cpf>
                     </div>

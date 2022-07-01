@@ -5,8 +5,8 @@ $autor = $_COOKIE['autor'];
 ?>
 
 <div class="row shadow mt-4 p-4">
-    <div class="col-md-3 shadow-lg p-4">
-        <form id="buscarLivros">
+    <div class="col-md-3 p-4">
+        <form id="buscarLivros" class="shadow-lg">
             <div class="form-group mb-3">
                 <label for="titulo">Titulo: </label>
                 <input type="titulo" class="form-control" id="titulo" placeholder="Titulo">

@@ -107,9 +107,15 @@ class Livro
 
     public static function cadastrar($dados)
     {
-        # Join das tabelas autor e livro
         $table = 'livro';
         
-        $livroID = (new Banco($table))->insert($dados);
+        (new Banco($table))->insert($dados);
     }
+    public static function remover($id)
+    {
+        $table = 'livro';
+        
+        (new Banco($table))->remove($id);
+    }
+    
 }
