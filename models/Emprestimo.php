@@ -34,15 +34,14 @@ class Emprestimo
         $emp = (new Banco('emprestimo'))
             ->select(where:$where, params:$params)
             ->fetch();
- 
         if($emp) {
             return new Emprestimo(
                 $emp['codigo'],
-                $emp['dataInicio'],
-                $emp['dataExpiracao'],
-                $emp['funcionarioCpf'],
-                $emp['usuarioCpf'],
-                $emp['dataDevolucao'],
+                $emp['datainicio'],
+                $emp['dataexpiracao'],
+                $emp['funcionario_cpf'],
+                $emp['usuario_cpf'],
+                $emp['datadevolucao'],
             );
         }
         return null;
@@ -74,7 +73,7 @@ class Emprestimo
     }
 
     public static function registrarDevolucao($codigo){
-        $emp = $self::getFromCodigo($codigo);
+        $emp = self::getFromCodigo($codigo);
         $emp->devolver();
     }
 
@@ -87,11 +86,11 @@ class Emprestimo
 
     public function devolver() {
         $now = new DateTime();
-        $dataDevolucao = $now->format('d/m/Y');
+        $dataDevolucao = $now->format('Y-m-d');
         $where = 'codigo = ?';
         $params = array($this->codigo);
         $emp = (new Banco('emprestimo'))
-            ->update(columns: ['dataDevolucao'], values: [$dataDevolucao], where:$where, params:$params)
+            ->update(columns: ['datadevolucao'], values: [$dataDevolucao], where:$where, params:$params)
             ->fetch();
     }
 

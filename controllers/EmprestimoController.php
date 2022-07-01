@@ -15,7 +15,7 @@ if (isset($_POST['cmd'])) {
             break;
         
         case 'registrarDevolucao':
-            $controlEmp->registrarDevolucao($_POST['codigo']);
+            $controlEmp->registrarDevolucao($_POST['codigo'], $_POST['cpf']);
             break;
     }    
 } else {
@@ -36,11 +36,10 @@ class EmpController{
         require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/views/emprestimo/ListaEmprestimos.php');
     }
 
-    public function registrarDevolucao ($codigo){
+    public function registrarDevolucao ($codigo, $cpf){
         $emps = Emprestimo::registrarDevolucao($codigo);
 
-        $_COOKIE['emps'] = $emps;        
-        require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/views/emprestimo/ListaEmprestimos.php');
+        self::listar($cpf);
     }
 
 }

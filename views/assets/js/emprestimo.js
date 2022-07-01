@@ -36,11 +36,11 @@ function toggleLivros(id) {
     else el.style.display="none"; 
 }
 
-function registrarDevolucao(cod){
+function registrarDevolucao(cod, cpf){
     $.ajax({
         type: "POST",
         url: url + "/controllers/EmprestimoController.php",
-        data: {codigo: cod, cmd: 'registrarDevolucao'},
+        data: {codigo: cod, cpf: cpf, cmd: 'registrarDevolucao'},
         beforeSend: function() {
             $('.listaEmprestimos').html('');
             $('#Caregando').css("display", "block");

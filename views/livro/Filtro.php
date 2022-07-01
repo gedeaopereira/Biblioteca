@@ -60,8 +60,7 @@ $autor = $_COOKIE['autor'];
     </div>
 
     <div class="col-md-9">
-        <div class="px-5 py-3">
-        </div>
+
         <div class="listaLivro">
         </div>
     </div>

@@ -1,5 +1,11 @@
 <?php $autor = $_COOKIE['autor']; ?>
-
+<div class="row shadow m-4 p-2">
+    <div class="col m-3">
+        <button type="button" class="btn btn-success" data-bs-toggle="modal" id="cadastrarLivrobnt" data-bs-target="#dadosLivro">
+            Cadastrar
+        </button>
+    </div>
+</div>
 <div class="modal fade" id="dadosLivro" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="dadosLivroLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
@@ -105,12 +111,6 @@
 
 </div>
 
-<div class="row shadow m-4 p-2">
-    <div class="col m-3">
-        <button type="button" class="btn btn-success" data-bs-toggle="modal" id="cadastrarLivrobnt" data-bs-target="#dadosLivro">
-            Cadastrar
-        </button>
-    </div>
-</div>
+
 
 <script type="text/javascript" src="/Biblioteca/views/assets/js/livroCadastro.js"></script>
