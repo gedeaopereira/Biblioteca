@@ -5,9 +5,14 @@ $(document).ready(function() {
    });
 });
 
+$(document).on('keydown', '[data-mask-for-cpf]', function (e) {
+
+    $(this).mask('000.000.000-00');
+});
+
 
 function listar() {
-    let cpf = $('#cpf').val();
+    let cpf = $('#cpf').unmask().val();
     $.ajax({
        type: "POST",
        url: url + "/controllers/EmprestimoController.php",
@@ -26,6 +31,7 @@ function listar() {
    })  .fail(function() {
     alert( "error" );
   });   
+  $('#cpf').mask('000.000.000-00');
 }
 
 

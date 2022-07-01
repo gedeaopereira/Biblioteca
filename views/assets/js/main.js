@@ -1,45 +1,39 @@
 var url = '/Biblioteca/';
-$(document).ready(function() {
+$(document).ready(function () {
     var url = '/Biblioteca/';
-    $(document).on('show.bs.modal', '.modal', function() {
+    $(document).on('show.bs.modal', '.modal', function () {
         const zIndex = 1040 + 10 * $('.modal:visible').length;
         $(this).css('z-index', zIndex);
         setTimeout(() => $('.modal-backdrop').not('.modal-stack').css('z-index', zIndex - 1).addClass('modal-stack'));
     });
-   
-    $("#Login").submit(function(e) {
+
+    $("#Login").submit(function (e) {
         e.preventDefault();
-        if(document.getElementById('login_como').value=='usuario') cmd = "login_usuario";
-        if(document.getElementById('login_como').value=='funcionario') cmd = "login_funcionario";
+        if (document.getElementById('login_como').value == 'usuario') cmd = "login_usuario";
+        if (document.getElementById('login_como').value == 'funcionario') cmd = "login_funcionario";
         Login();
     });
 
-    $("#logout").click(function() {
+    $("#logout").click(function () {
         cmd = "logout";
         Logout();
     });
 
-    $("#Tabela_Fipe").click(function() {
+    $("#Tabela_Fipe").click(function () {
         cmd = "Tabela_Fipe";
         Navegacao();
     });
 });
 
-// $(document).on('keydown', '[data-mask-for-cpf]', function(e) {
+$(document).on('keydown', '[data-mask-for-cpf]', function (e) {
 
-//     var digit = e.key.replace(/\D/g, '');
-
-//     var value = $(this).val().replace(/\D/g, '');
-
-//     var size = value.concat(digit).length;
-
-//     $(this).mask('000.000.000-00');
-// });
+    $(this).mask('000.000.000-00');
+});
 
 function Login() {
-    let cpf = $("#cpf").val();
+    let cpf = $("#cpf").unmask().val();
     let senha = $("#senha").val();
-    
+
     $.ajax({
         type: "POST",
         url: url + "/controllers/Login.php",
@@ -49,13 +43,14 @@ function Login() {
             cmd: cmd
         },
 
-        beforeSend: function() {
+        beforeSend: function () {
             $("#Entrar").prop("disabled", true);
             $('#Caregando').css("display", "block");
         },
-        success: function(response) {
+        success: function (response) {
             console.log(response);
             if (response == false) {
+                $("#cpf").mask('000.000.000-00');
                 $("#Fail").html("Senha Incorreta ou Usuario Inexistente");
                 $("#Entrar").prop("disabled", false);
                 $('#Caregando').css("display", "none");
@@ -63,12 +58,14 @@ function Login() {
             } else if (response == true) {
                 location.replace('/Biblioteca');
             } else {
+                $("#cpf").mask('000.000.000-00');
                 $("#Fail").html("Ocorreu um erro no sistema, tente novamente");
                 $("#Entrar").prop("disabled", false);
                 $('#Caregando').css("display", "none");
             }
         },
-        error: function() {
+        error: function () {
+            $("#cpf").mask('000.000.000-00');
             $("#Fail").html("Ocorreu um erro no sistema, tente novamente");
             $("#Entrar").prop("disabled", false);
             $('#Caregando').css("display", "none");
@@ -77,8 +74,8 @@ function Login() {
 }
 
 function trocarLogin() {
-    
-    if(document.getElementById('login_como').value == 'usuario') {
+
+    if (document.getElementById('login_como').value == 'usuario') {
         document.getElementById('login_como').value = 'funcionario';
         document.getElementById('title').textContent = 'Logar como Funcionario';
         document.getElementById('link').textContent = 'Logar como Usuário';
@@ -88,7 +85,7 @@ function trocarLogin() {
         document.getElementById('title').textContent = 'Logar como Usuário';
         document.getElementById('link').textContent = 'Logar como Funcionário';
 
-    }   
+    }
 }
 
 function Logout() {
@@ -98,16 +95,16 @@ function Logout() {
         data: {
             cmd: cmd,
         },
-        beforeSend: function() {
+        beforeSend: function () {
             $("#logout").prop("disabled", true);
             $('#Caregando').css("display", "block");
         },
-        success: function(response) {
+        success: function (response) {
             location.replace('/Biblioteca');
             $("#logout").prop("disabled", false);
             $('#Caregando').css("display", "none");
         },
-        error: function(request, jqXHR, textStatus, errorThrown) {
+        error: function (request, jqXHR, textStatus, errorThrown) {
             $("#logout").prop("disabled", false);
             $('#Caregando').css("display", "none");
         }
@@ -121,14 +118,14 @@ function Navegacao(cmd) {
         data: {
             cmd: cmd,
         },
-        beforeSend: function() {
+        beforeSend: function () {
             $('#Caregando').css("display", "block");
         },
-        success: function(data) {
+        success: function (data) {
             $("#conteudo").html(data);
             $('#Caregando').css("display", "none");
         },
-        error: function(request, jqXHR, textStatus, errorThrown) {
+        error: function (request, jqXHR, textStatus, errorThrown) {
             $('#Caregando').css("display", "none");
         }
     });
