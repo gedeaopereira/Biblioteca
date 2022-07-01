@@ -73,11 +73,26 @@ class Emprestimo
         return $result;
     }
 
+    public static function registrarDevolucao($codigo){
+        $emp = $self::getFromCodigo($codigo);
+        $emp->devolver();
+    }
+
     public function getSituacao(){
         $now = new DateTime();
         if($this->dataDevolucao != null) return 'Finalizado';
         else if ($now > $this->dataExpiracao) return 'Expirado';
         else return 'Emprestado';
+    }
+
+    public function devolver() {
+        $now = new DateTime();
+        $dataDevolucao = $now->format('d/m/Y');
+        $where = 'codigo = ?';
+        $params = array($this->codigo);
+        $emp = (new Banco('emprestimo'))
+            ->update(columns: ['dataDevolucao'], values: [$dataDevolucao] where:$where, params:$params)
+            ->fetch();
     }
 
 }

@@ -13,6 +13,10 @@ if (isset($_POST['cmd'])) {
         case 'listar':
             $controlEmp->listar($_POST['cpf']);
             break;
+        
+        case 'registrarDevolucao':
+            $controlEmp->registrarDevolucao($_POST['codigo']);
+            break;
     }    
 } else {
     $cmd = null;
@@ -27,6 +31,13 @@ class EmpController{
 
     public function listar ($cpf){
         $emps = Emprestimo::getByCpf($cpf);
+
+        $_COOKIE['emps'] = $emps;        
+        require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/views/emprestimo/ListaEmprestimos.php');
+    }
+
+    public function registrarDevolucao ($codigo){
+        $emps = Emprestimo::registrarDevolucao($codigo);
 
         $_COOKIE['emps'] = $emps;        
         require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/views/emprestimo/ListaEmprestimos.php');

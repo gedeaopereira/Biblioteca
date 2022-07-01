@@ -37,7 +37,7 @@ $emps = $_COOKIE['emps'];
                 <p class="col"><?php echo $emp->funcionarioNome; ?></p>
                 <div class="col">
                     <?php if ($emp->dataDevolucao == null) { ?>
-                        <button class="btn btn-success" onclick="registrarDevoluva">Devolver</button>
+                        <button class="btn btn-success" onclick="registrarDevolucao(<?php echo $emp->codigo; ?>)">Devolver</button>
                     <?php } ?>
                 </div>
                 <div class="col">

@@ -66,4 +66,17 @@ class Banco
         return $this->execute($query, $params);
     }
 
+    public function update($columns = [],  $values = [], $where = null, $params = []) {
+        $update = array();
+        for($i = 0; $i< count($columns); $i++){
+            $update[] = $columns[$i] . ' = ' . $values[$i];
+        }
+        $update = implode(',', $update);
+        $where = strlen($where) ? ' where ' . $where : ',';
+
+        $query = 'update ' .  $this->table . ' set ' . $update . ' ' . $where . ';';
+        
+        return $this->execute($query, $params);
+    }
+
 }
