@@ -1,6 +1,9 @@
 <main class="container" id="conteudo">
     <a onclick="Navegacao('emprestimos')" class="btn btn-primary">
-        Empréstimos
+        Lista de Empréstimos
+    </a>
+    <a onclick="Navegacao('realizarEmprestimo')" class="btn btn-primary">
+        Realizar Empréstimo
     </a>
     <a onclick="Navegacao('livros')" class="btn btn-primary">
         Livros

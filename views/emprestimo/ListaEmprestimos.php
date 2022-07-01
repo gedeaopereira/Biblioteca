@@ -2,7 +2,7 @@
 $emps = $_COOKIE['emps'];
 ?>
 
-<ul class="list-group text-center">
+<ul class="list-group text-center small">
     <?php if (count($emps) > 0) { ?>
         <li class="list-group-item active">
             <div class="row">
@@ -42,9 +42,13 @@ $emps = $_COOKIE['emps'];
                 </div>
                 <div class="col">
                     <button class="btn btn-primary" type="button" onclick="toggleLivros('livros<?php echo $emp->codigo ?>')">
-                       Mostar livro(s)
-                    </button>
+                        <i class="fa-solid fa-angle-down"></i>
+                    </button>       
+
+
                 </div>
+
+                
                 <div class="" id="livros<?php echo $emp->codigo ?>" style="display: none;">
                     <?php foreach ($emp->livros as $livro) { ?>
                         <div class="card small">

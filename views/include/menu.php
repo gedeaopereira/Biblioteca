@@ -13,7 +13,10 @@ require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/models/Funcionario.php');
     <div class="collapse navbar-collapse" id="navbarSupportedContent">
       <ul class="navbar-nav me-auto mb-2 mb-lg-0">
       <li class="nav-item active">
-                <a class="nav-link" href="#" onclick="Navegacao('emprestimos')">Empréstimos</span></a>
+                <a class="nav-link" href="#" onclick="Navegacao('emprestimos')">Lista de Empréstimos</span></a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#" onclick="Navegacao('realizarEmprestimo')">Realizar Empréstimo</a>
             </li>
             <li class="nav-item">
                 <a class="nav-link" href="#" onclick="Navegacao('livros')">Livros</a>
