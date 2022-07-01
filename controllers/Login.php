@@ -69,7 +69,7 @@ if ($cmd == 'login_usuario') {
             require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/controllers/EmprestimoController.php');
             break;
         case 'realizarEmprestimo':
-            require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/controllers/EmprestimoController.php');
+            require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/controllers/RealizarEmprestimoController.php');
             break;
         default: 
             $_COOKIE['titulo'] = 'Sistema de Bibliotecas';
