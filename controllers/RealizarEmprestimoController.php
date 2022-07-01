@@ -2,13 +2,23 @@
 require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/models/Livro.php');
 require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/models/Emprestimo.php');
 
+if(session_id() == '') session_start();
+
 $realizarEmp = new RealizarEmpController();
 
 if (isset($_POST['cmd'])) {
     $cmd = $_POST['cmd'];
     switch($cmd) {
-        case 'realizarEmprestimo':
+        case 'carregarEmprestimos':
             $realizarEmp->carregar();
+            break;
+        case 'realizarEmprestimo':
+            if(array_key_exists('selected', $_POST)) {
+                $livros = $_POST['selected'];
+            } else {
+                $livros = array();
+            }
+            $realizarEmp->realizar($_POST['cpf_funcionario'], $_POST['cpf_usuario'], $livros);
             break;
 
     }    
@@ -23,6 +33,11 @@ class RealizarEmpController{
         $livros = Livro::getDisponiveis();
         $_COOKIE['livros'] = $livros;
         require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/views/emprestimo/RealizarEmprestimo.php');
+    }
+
+    public function realizar ($cpfFuncionario, $cpfUsuario, $cod_livros) {
+        print_r($cpfFuncionario);
+        print_r($cpfUsuario); print_r($cod_livros);
     }
 
 

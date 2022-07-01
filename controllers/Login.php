@@ -38,7 +38,6 @@ if ($cmd == 'login_usuario') {
 } else if ($cmd == 'login_funcionario') {
 
     $login = Funcionario::login($_POST['cpf'], $_POST['senha']);
-    
     if (isset($login)) {
         if ($login) {
             $_SESSION['login'] = $login;
@@ -68,7 +67,7 @@ if ($cmd == 'login_usuario') {
         case 'emprestimos':
             require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/controllers/EmprestimoController.php');
             break;
-        case 'realizarEmprestimo':
+        case 'carregarEmprestimos':
             require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/controllers/RealizarEmprestimoController.php');
             break;
         default: 

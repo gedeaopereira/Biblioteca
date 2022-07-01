@@ -16,7 +16,7 @@ require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/models/Funcionario.php');
                 <a class="nav-link" href="#" onclick="Navegacao('emprestimos')">Lista de Empréstimos</span></a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" href="#" onclick="Navegacao('realizarEmprestimo')">Realizar Empréstimo</a>
+                <a class="nav-link" href="#" onclick="Navegacao('carregarEmprestimos')">Realizar Empréstimo</a>
             </li>
             <li class="nav-item">
                 <a class="nav-link" href="#" onclick="Navegacao('livros')">Livros</a>
