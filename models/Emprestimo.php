@@ -77,6 +77,24 @@ class Emprestimo
         $emp->devolver();
     }
 
+    public static function realizar($funcionarioCpf, $usuarioCpf, $codigosLivros) {
+        $table = 'emprestimo';
+        $dados = Array(
+            'funcionario_cpf' => $funcionarioCpf,
+            'usuario_cpf' => $usuarioCpf,            
+        );
+        $codEmprestimo = (new Banco($table))->insert($dados);
+
+        $table = 'livroxemprestimo';
+        foreach($codigosLivros as $codLivro) {
+            $dados = array(
+                'livro_codigo' => $codLivro,
+                'emprestimo_codigo' => $codEmprestimo            
+            );
+            (new Banco($table))->insert($dados);
+        }
+    }
+
     public function getSituacao(){
         $now = new DateTime();
         if($this->dataDevolucao != null) return 'Finalizado';

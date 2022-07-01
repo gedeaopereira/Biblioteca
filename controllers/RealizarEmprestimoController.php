@@ -1,6 +1,9 @@
+<div class="main">
 <?php 
 require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/models/Livro.php');
 require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/models/Emprestimo.php');
+require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/models/Usuario.php');
+require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/models/Funcionario.php');
 
 if(session_id() == '') session_start();
 
@@ -18,7 +21,8 @@ if (isset($_POST['cmd'])) {
             } else {
                 $livros = array();
             }
-            $realizarEmp->realizar($_POST['cpf_funcionario'], $_POST['cpf_usuario'], $livros);
+            $user = $_SESSION['login'];
+            $realizarEmp->realizar($_SESSION['login']->cpf, $_POST['cpf_usuario'], $livros);
             break;
 
     }    
@@ -36,12 +40,14 @@ class RealizarEmpController{
     }
 
     public function realizar ($cpfFuncionario, $cpfUsuario, $cod_livros) {
-        print_r($cpfFuncionario);
-        print_r($cpfUsuario); print_r($cod_livros);
+        Emprestimo::realizar($cpfFuncionario, $cpfUsuario, $cod_livros);
+        self::carregar();
     }
 
 
 }
 
 ?>
+
+</div>
 <script type="text/javascript" src="/Biblioteca/views/assets/js/realizarEmprestimo.js"></script>

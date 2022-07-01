@@ -47,7 +47,7 @@ class Banco
         $binds = array_pad([], count($fields), '?');
 
         $query = 'INSERT INTO ' . $this->table . '(' . implode(',', $fields) . ') values (' . implode(',', $binds) . ')';
-
+        print_r($query);
         $this->execute($query, array_values($values));
 
         return $this->conn->lastInsertId();

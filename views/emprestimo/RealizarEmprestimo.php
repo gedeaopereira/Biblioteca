@@ -1,17 +1,11 @@
 <div>
 <?php 
-    $user = $_SESSION['login'];
-    if(is_a($user, 'Funcionario')) {
-        $func_cpf =  $user->cpf;
-    } else {
-        $func_cpf = null;
-    }
+
     $livros = $_COOKIE['livros'];
 ?>
     <div>
     <form id="realizarEmprestimo">
         <div class="form-group">
-            <input type="hidden" id="cpf_func" value=<?php echo $func_cpf ?> >
             <label for="cpf">Insira o CPF do Usuário</label>
             <input type="text" class="form-control" id="cpf_usuario" placeholder="123456789" data-mask-for-cpf>
         </div>

@@ -4,25 +4,23 @@ $(document).ready( function () {
 
     $('#realizarEmprestimo').submit(function(e) {
         e.preventDefault();
-        let cpf_func = $("#cpf_func").val();
         let cpf_usuario = $("#cpf_usuario").unmask().val();
         let cmd = 'realizarEmprestimo';
         $.ajax({
             type: "POST",
             url: url + "/controllers/RealizarEmprestimoController.php",
             data: {
-                cpf_funcionario: cpf_func,
                 cpf_usuario: cpf_usuario,
                 selected: selected,
                 cmd: cmd
             },
-
-            beforeSend: function () {
-                $("#Entrar").prop("disabled", true);
+            beforeSend: function() {
+                $('.main').html('');
                 $('#Caregando').css("display", "block");
             },
-            success: function (response) {
-                console.log(response);
+            success: function(response) {
+                $('.main').html(response);
+                $('#Caregando').css("display", "none");
                 if (response == false) {
                     $("#cpf_usuario").mask('000.000.000-00');
                     $("#Fail").html("Senha Incorreta ou Usuario Inexistente");
