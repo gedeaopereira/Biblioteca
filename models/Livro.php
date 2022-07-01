@@ -95,20 +95,13 @@ class Livro
         return $livros;
     }
 
-    public static function byGrupo($campos)
+    public static function byGrupo($campo)
     {
-
-        # Join das tabelas livroxemprestimo e livro
+        # Join das tabelas autor e livro
         $table = 'livro l join autor a on a.codigo = l.autor_codigo';
-        $group = $campos;
-        $livros_array = (new Banco($table))->select(group: $group)->fetchAll();
-        $livros = array();
-        foreach ($livros_array as $livro) {
-            $livros[] = new Livro(
-                $livro[$campos],
-            );
-        }
-
+        $group = $campo;
+        $columns[0] = $campo;
+        $livros = (new Banco($table))->select(group: $group, columns: $columns)->fetchALL(PDO::FETCH_COLUMN, 0);
         return $livros;
     }
 }

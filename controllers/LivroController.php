@@ -28,19 +28,19 @@ class LivroController{
 
     public function carregar () {
         //SELECT `ano` FROM `livro` GROUP by ano;
-        $ano = Livro::byGrupo('ano');
+        $ano = Livro::byGrupo('l.ano');
         $_COOKIE['ano'] = $ano;
 
         //SELECT `editora` FROM `livro` GROUP by editora;
-        $editora = Livro::byGrupo('editora');
+        $editora = Livro::byGrupo('l.editora');
         $_COOKIE['editora'] = $editora; 
 
         //SELECT `genero` FROM `livro` GROUP by genero; 
-        $genero = Livro::byGrupo('genero');
+        $genero = Livro::byGrupo('l.genero');
         $_COOKIE['genero'] = $genero;  
 
         //SELECT `autor` FROM `livro` GROUP by autor;
-        $autor = Livro::byGrupo('autor');
+        $autor = Livro::byGrupo('a.nome');
         $_COOKIE['autor'] = $autor;  
 
         require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/views/livro/Filtro.php');
