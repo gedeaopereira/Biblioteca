@@ -1,3 +1,8 @@
+<?php $ano = $_COOKIE['ano'];
+$editora = $_COOKIE['editora'];
+$genero = $_COOKIE['genero'];
+$autor = $_COOKIE['autor']; ?>
+
 <div class="row shadow mt-4 p-4">
     <div class="col-md-3 shadow-lg p-4">
         <form id="buscarLivros">
@@ -8,23 +13,41 @@
 
             <div class="form-group mb-3">
                 <label for="ano">Ano: </label>
-                <input type="text" class="form-control" id="ano" placeholder="Ano">
+                <select type="Ano" class="form-control" id="ano">
+                    <option value=""></option>
+                    <?php foreach ($ano as $a) { ?>
+                        <option value="<?php echo $a; ?>"><?php echo $a; ?></option>
+                    <?php } ?>
+                </select>
             </div>
             <div class="form-group mb-3">
                 <label for="editora">Editora: </label>
-                <select type="editora" class="form-control" id="Editora" multiple>
+                <select type="editora" class="form-control" id="editora">
+                    <option value=""></option>
+                    <?php foreach ($editora as $e) { ?>
+                        <option value="<?php echo $e; ?>"><?php echo $e; ?></option>
+                    <?php } ?>
                 </select>
             </div>
 
             <div class="form-group mb-3">
                 <label for="genero">Genero: </label>
-                <select type="genero" class="form-control" id="Genero" multiple>
+                <select type="genero" class="form-control" id="genero">
+                    <option value=""></option>
+                    <?php foreach ($genero as $g) { ?>
+
+                        <option value="<?php echo $g; ?>"><?php echo $g; ?></option>
+                    <?php } ?>
                 </select>
             </div>
 
             <div class="form-group mb-3">
                 <label for="autor">Autor: </label>
-                <select type="autor" class="form-control" id="Autor" multiple>
+                <select type="autor" class="form-control" id="autor">
+                    <option value=""></option>
+                    <?php foreach ($autor as $a) { ?>
+                        <option value="<?php echo $a; ?>"><?php echo $a; ?></option>
+                    <?php } ?>
                 </select>
             </div>
 
