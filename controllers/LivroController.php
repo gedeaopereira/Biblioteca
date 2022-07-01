@@ -17,6 +17,10 @@ if (isset($_POST['cmd'])) {
                 $controlLivro->listar();
             }
             break;
+
+        case 'cadastrar':
+            $controlLivro->cadastrar($_POST['Dados']);
+            break;
     }    
 } else {
     $cmd = null;
@@ -28,19 +32,19 @@ class LivroController{
 
     public function carregar () {
         //SELECT `ano` FROM `livro` GROUP by ano;
-        $ano = Livro::byGrupo('l.ano');
+        $ano = Livro::byGrupo('l.ano',['l.ano']);
         $_COOKIE['ano'] = $ano;
 
         //SELECT `editora` FROM `livro` GROUP by editora;
-        $editora = Livro::byGrupo('l.editora');
+        $editora = Livro::byGrupo('l.editora',['l.editora']);
         $_COOKIE['editora'] = $editora; 
 
         //SELECT `genero` FROM `livro` GROUP by genero; 
-        $genero = Livro::byGrupo('l.genero');
+        $genero = Livro::byGrupo('l.genero',['l.genero']);
         $_COOKIE['genero'] = $genero;  
 
         //SELECT `autor` FROM `livro` GROUP by autor;
-        $autor = Livro::byGrupo('a.nome');
+        $autor = Livro::byGrupo('a.nome',['a.nome as a_nome,a.codigo as a_codigo']);
         $_COOKIE['autor'] = $autor;  
 
         require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/views/livro/Filtro.php');
@@ -54,10 +58,19 @@ class LivroController{
             $livros = Livro::filter($data);
         }
 
+        //SELECT `autor` FROM `livro` GROUP by autor;
+        $autor = Livro::byGrupo('a.nome',['a.nome as a_nome,a.codigo as a_codigo']);
+        $_COOKIE['autor'] = $autor;  
+        
         $_COOKIE['livros'] = $livros;        
         require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/views/livro/Lista.php');
     }
 
-}
+    public function cadastrar ($dados=null){
 
-?>
+        Livro::cadastrar($dados);
+
+        self::carregar();
+    }
+
+}

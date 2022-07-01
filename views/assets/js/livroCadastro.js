@@ -29,8 +29,22 @@ $(document).ready(function () {
             $(this).css('border-color', '');
         }
     });
+
+    $('#cadastrarDadosLivro').on('click', function (e) {
+        Cadastrar();
+    });
+
+
 });
 
+$(document).on('keydown', '[ano]', function (e) {
+
+    var digit = e.key.replace(/\D/g, '');
+
+    var value = $(this).val().replace(/\D/g, '');
+
+    $(this).mask('0000')
+});
 
 $('#dadosLivro input, #dadosLivro select').on("change blur keyup", function () {
     if ($(this).filter('[required]').val() == '') {
@@ -52,32 +66,36 @@ $('#dadosLivro input, #dadosLivro select').on("change blur keyup", function () {
 })
 
 function Cadastrar() {
-    let filtro = {};
-    if ($('#titulo').val() != '') {
-        filtro['l.titulo'] = $('#titulo').val();
+
+    let Dados = {};
+    if ($('#Dadostitulo').val() != '') {
+        Dados['titulo'] = $('#Dadostitulo').val();
     }
-    if ($('#ano').val() != '') {
-        filtro['l.ano'] = $('#ano').val();
+    if ($('#Dadoseditora').val() != '') {
+        Dados['editora'] = $('#Dadoseditora').val();
     }
-    if ($('#editora').val() != '') {
-        filtro['l.editora'] = $('#editora').val();
+    if ($('#Dadosano').val() != '') {
+        Dados['ano'] = $('#Dadosano').val();
     }
-    if ($('#genero').val() != '') {
-        filtro['l.genero'] = $('#genero').val();
+    if ($('#Dadosedicao').val() != '') {
+        Dados['edicao'] = $('#Dadosedicao').val();
     }
-    if ($('#autor').val() != '') {
-        filtro['a.nome'] = $('#autor').val();
+    if ($('#Dadosgenero').val() != '') {
+        Dados['genero'] = $('#Dadosgenero').val();
+    }
+    if ($('#Dadosautor').val() != '') {
+        Dados['autor_codigo '] = $('#Dadosautor').val();
     }
     $.ajax({
         type: "POST",
         url: url + "/controllers/LivroController.php",
-        data: { filtro: filtro, cmd: 'listar' },
+        data: { Dados: Dados, cmd: 'cadastrar' },
         beforeSend: function () {
-            $('.listaLivro').html('');
             $('#Caregando').css("display", "block");
         },
         success: function (response) {
-            $('.listaLivro').html(response);
+            $("#dadosLivro .fechar").click();
+            $('#conteudo').html(response);
             $('#Caregando').css("display", "none");
         },
         error: function (request, jqXHR, textStatus, errorThrown) {
@@ -85,4 +103,5 @@ function Cadastrar() {
             $('#Caregando').css("display", "none");
         }
     });
+
 }

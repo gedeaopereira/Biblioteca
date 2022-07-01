@@ -15,11 +15,11 @@ class Usuario
     public static function getFromCodigo($codigo) {
         $where = 'codigo = ?';
         $params = array($codigo);
-        $autor = (new Banco('autor'))
+        $usuario = (new Banco('autor'))
             ->select(where:$where, params:$params)
             ->fetch();
-        if($autor) {
-            return new Autor(
+        if($usuario) {
+            return new Usuario(
                 $usuario['codigo'],
                 $usuario['nome'],
             );

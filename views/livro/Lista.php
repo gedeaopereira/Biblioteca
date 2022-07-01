@@ -1,3 +1,5 @@
+<?php $autor = $_COOKIE['autor']; ?>
+
 <div class="modal fade" id="dadosLivro" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="dadosLivroLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
@@ -6,26 +8,34 @@
                 <button type="button" class="btn-close fechar" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-
+                <div class="form-group">
+                    <label for="titulo">Editora</label>
+                    <input type="text" class="form-control" id="Dadostitulo" placeholder="Titulo" required>
+                </div>  
                 <div class="form-group">
                     <label for="editora">Editora</label>
-                    <input type="text" class="form-control" id="editora" placeholder="Editora" required>
+                    <input type="text" class="form-control" id="Dadoseditora" placeholder="Editora" required>
                 </div>
                 <div class="form-group">
                     <label for="ano">Ano</label>
-                    <input type="text" class="form-control" id="ano" placeholder="Ano">
+                    <input type="text" minlength="4" class="form-control" id="Dadosano" placeholder="Ano" required ano>
                 </div>
                 <div class="form-group">
                     <label for="edicao">Edição</label>
-                    <input type="text" class="form-control" id="edicao" placeholder="Edição">
+                    <input type="text" class="form-control" id="Dadosedicao" placeholder="Edição">
                 </div>
                 <div class="form-group">
                     <label for="genero">Gênero</label>
-                    <input type="text" class="form-control" id="genero" placeholder="Gênero">
+                    <input type="text" class="form-control" id="Dadosgenero" placeholder="Gênero" required>
                 </div>
                 <div class="form-group">
                     <label for="autor">Autor</label>
-                    <input type="text" class="form-control" id="autor" placeholder="Autor">
+                    <select type="autor" class="form-control" id="Dadosautor" required>
+                    <option value=""></option>
+                    <?php foreach ($autor as $a) { ?>
+                        <option value="<?php echo $a['a_codigo']; ?>"><?php echo $a['a_nome']; ?></option>
+                    <?php } ?>
+                </select>
                 </div>
 
                 <span id="Fail"></span>

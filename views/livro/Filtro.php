@@ -1,7 +1,8 @@
 <?php $ano = $_COOKIE['ano'];
 $editora = $_COOKIE['editora'];
 $genero = $_COOKIE['genero'];
-$autor = $_COOKIE['autor']; ?>
+$autor = $_COOKIE['autor'];
+?>
 
 <div class="row shadow mt-4 p-4">
     <div class="col-md-3 shadow-lg p-4">
@@ -16,7 +17,7 @@ $autor = $_COOKIE['autor']; ?>
                 <select type="Ano" class="form-control" id="ano">
                     <option value=""></option>
                     <?php foreach ($ano as $a) { ?>
-                        <option value="<?php echo $a; ?>"><?php echo $a; ?></option>
+                        <option value="<?php echo $a['ano']; ?>"><?php echo $a['ano']; ?></option>
                     <?php } ?>
                 </select>
             </div>
@@ -25,7 +26,7 @@ $autor = $_COOKIE['autor']; ?>
                 <select type="editora" class="form-control" id="editora">
                     <option value=""></option>
                     <?php foreach ($editora as $e) { ?>
-                        <option value="<?php echo $e; ?>"><?php echo $e; ?></option>
+                        <option value="<?php echo $e['editora']; ?>"><?php echo $e['editora']; ?></option>
                     <?php } ?>
                 </select>
             </div>
@@ -36,7 +37,7 @@ $autor = $_COOKIE['autor']; ?>
                     <option value=""></option>
                     <?php foreach ($genero as $g) { ?>
 
-                        <option value="<?php echo $g; ?>"><?php echo $g; ?></option>
+                        <option value="<?php echo $g['genero']; ?>"><?php echo $g['genero']; ?></option>
                     <?php } ?>
                 </select>
             </div>
@@ -46,7 +47,7 @@ $autor = $_COOKIE['autor']; ?>
                 <select type="autor" class="form-control" id="autor">
                     <option value=""></option>
                     <?php foreach ($autor as $a) { ?>
-                        <option value="<?php echo $a; ?>"><?php echo $a; ?></option>
+                        <option value="<?php echo $a['a_nome']; ?>"><?php echo $a['a_nome']; ?></option>
                     <?php } ?>
                 </select>
             </div>
