@@ -14,7 +14,7 @@
                     </div>
                     <div class="form-group">
                         <label for="senha">Senha</label>
-                        <input type="senha" class="form-control" id="senha" placeholder="Senha">
+                        <input type="password" class="form-control" id="senha" placeholder="Senha">
                     </div>
                     <input type="hidden" id="login_como" value="usuario">
                     <button type="submit" id="Entrar" class="btn btn-success">Entrar</button>

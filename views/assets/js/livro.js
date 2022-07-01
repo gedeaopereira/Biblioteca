@@ -5,8 +5,8 @@ $(document).ready(function() {
         e.preventDefault();
         listar();
     });
-});
 
+});
 
 function listar() {
     let filtro = {};

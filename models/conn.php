@@ -53,14 +53,15 @@ class Banco
         return $this->conn->lastInsertId();
     }
 
-    public function select($columns = [], $where = null, $params = [], $order = null, $limit = null)
+    public function select($columns = [], $where = null, $params = [], $order = null, $limit = null, $group = null)
     {
         $columns = count($columns) > 0 ? implode(',', $columns) : '*';
         $where = strlen($where) ? ' where ' . $where : '';
         $order = strlen($order) ? ' order by ' . $order : '';
         $limit = strlen($order) ? ' limit ' . $order : '';
+        $group = strlen($group) ? ' GROUP BY ' . $group : '';
 
-        $query = 'select ' . $columns . ' from ' . $this->table . '' . $where . '' . $order . '' . $limit;
+        $query = 'select ' . $columns . ' from ' . $this->table . '' . $where . '' . $order . '' . $limit .''. $group;
         
         return $this->execute($query, $params);
     }

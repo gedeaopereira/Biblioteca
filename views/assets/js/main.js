@@ -6,8 +6,6 @@ $(document).ready(function() {
         $(this).css('z-index', zIndex);
         setTimeout(() => $('.modal-backdrop').not('.modal-stack').css('z-index', zIndex - 1).addClass('modal-stack'));
     });
-
-    
    
     $("#Login").submit(function(e) {
         e.preventDefault();
@@ -26,8 +24,6 @@ $(document).ready(function() {
         Navegacao();
     });
 });
-
-
 
 // $(document).on('keydown', '[data-mask-for-cpf]', function(e) {
 

@@ -1,40 +1,106 @@
-<div class="d-flex justify-content-around px-2">
-<?php 
-    $livros = $_COOKIE['livros'];
-    foreach ($livros as $livro) {
-    ?>    
+<div class="modal fade" id="dadosLivro" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="dadosLivroLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="dadosLivroLabel"></h5>
+                <button type="button" class="btn-close fechar" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
 
-    <div class="card" style="width: 350px;">
+                <div class="form-group">
+                    <label for="editora">Editora</label>
+                    <input type="text" class="form-control" id="editora" placeholder="Editora" required>
+                </div>
+                <div class="form-group">
+                    <label for="ano">Ano</label>
+                    <input type="text" class="form-control" id="ano" placeholder="Ano">
+                </div>
+                <div class="form-group">
+                    <label for="edicao">Edição</label>
+                    <input type="text" class="form-control" id="edicao" placeholder="Edição">
+                </div>
+                <div class="form-group">
+                    <label for="genero">Gênero</label>
+                    <input type="text" class="form-control" id="genero" placeholder="Gênero">
+                </div>
+                <div class="form-group">
+                    <label for="autor">Autor</label>
+                    <input type="text" class="form-control" id="autor" placeholder="Autor">
+                </div>
+
+                <span id="Fail"></span>
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Cancelar</button>
+                <button id="" type="button" class="btn btn-success dadosLivro"></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="removerLivro" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="removerLivroLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="removerLivroLabel">Certeza que deseja remover o livro?</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-success" data-bs-dismiss="modal">Cancelar</button>
+                <button id="removerLivroBnt" type="button" data-bs-dismiss="modal" class="btn btn-danger">Confirmar</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row m-3">
+    <?php $livros = $_COOKIE['livros']; ?>
+    <h4><?php echo count($livros); ?> Livro(s) listados</h4>
+    <?php
+    foreach ($livros as $livro) {
+    ?>
+        <div class="col-md-6">
+            <div class="card mb-4">
                 <div class="card-body">
-                    <h5 class="card-title"><?php echo $livro->titulo;?></h5>
-                    <div class="row">  
-                        <div class="col-lg-6">
+                    <h5 class="card-title"><?php echo $livro->titulo; ?></h5>
+                    <div class="row">
+                        <div class="col-lg-12 mb-1">
                             <strong>Editora: </strong>
-                            <span><?php echo $livro->editora;?></span>
+                            <span><?php echo $livro->editora; ?></span>
                         </div>
-                        <div class="col-lg-6">
+                        <div class="col-lg-12 mb-1">
                             <strong>Ano: </strong>
-                            <span><?php echo $livro->ano;?></span>
+                            <span><?php echo $livro->ano; ?></span>
                         </div>
-                        <div class="col-lg-6">
+                        <div class="col-lg-12 mb-1">
                             <strong>Edição: </strong>
-                            <span><?php echo $livro->edicao;?></span>
+                            <span><?php echo $livro->edicao; ?></span>
                         </div>
-                        <div class="col-lg-6">
+                        <div class="col-lg-12 mb-1">
                             <strong>Gênero: </strong>
-                            <span><?php echo $livro->genero;?></span>
+                            <span><?php echo $livro->genero; ?></span>
                         </div>
-                        <div class="col-lg-6">
+                        <div class="col-lg-12 mb-1">
                             <strong>Autor: </strong>
-                            <span><?php echo $livro->autor;?></span>
+                            <span><?php echo $livro->autor; ?></span>
                         </div>
                     </div>
-                    <a href="#" class="btn btn-primary">Editar</a>
+                    <a data-bs-toggle="modal" id="removerLivrobnt" data-bs-target="#removerLivro" class="btn btn-danger">Remover</a>
+                    <a data-bs-toggle="modal" id="editarLivrobnt" data-bs-target="#dadosLivro" class="btn btn-primary">Editar</a>
                 </div>
             </div>
-            <?php
-}?>
-    
+        </div>
+    <?php
+    } ?>
 
 </div>
 
+<div class="row shadow m-4 p-2">
+    <div class="col m-3">
+        <button type="button" class="btn btn-success" data-bs-toggle="modal" id="cadastrarLivrobnt" data-bs-target="#dadosLivro">
+            Cadastrar
+        </button>
+    </div>
+</div>
+
+<script type="text/javascript" src="/Biblioteca/views/assets/js/livroCadastro.js"></script>

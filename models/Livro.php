@@ -9,9 +9,9 @@ class Livro
     public $editora;
     public $edicao;
     public $genero;
-    public $autor_codigo;   
+    public $autor_codigo;
 
-    public function __construct($codigo,$titulo,$ano,$editora,$edicao,$genero,$autor)
+    public function __construct($codigo, $titulo, $ano, $editora, $edicao, $genero, $autor)
     {
         $this->codigo = $codigo;
         $this->titulo = $titulo;
@@ -22,73 +22,93 @@ class Livro
         $this->autor = $autor;
     }
 
-    public static function fetchAll() {
+    public static function fetchAll()
+    {
         # Join das tabelas livro e autor
         $table = 'livro l join autor a on l.autor_codigo = a.codigo';
         $livros_array = (new Banco($table))->select()->fetchAll();
         $livros = array();
-        foreach($livros_array as $livro) {
+        foreach ($livros_array as $livro) {
             $livros[] = new Livro(
-                                $livro['codigo'],
-                                $livro['titulo'],   
-                                $livro['ano'],
-                                $livro['editora'],
-                                $livro['edicao'],
-                                $livro['genero'],
-                                $livro['nome']
-            );    
+                $livro['codigo'],
+                $livro['titulo'],
+                $livro['ano'],
+                $livro['editora'],
+                $livro['edicao'],
+                $livro['genero'],
+                $livro['nome']
+            );
         }
 
         return $livros;
-    }   
+    }
 
-    public static function filter($data) {
+    public static function filter($data)
+    {
         $where = '';
-        foreach($data as $key=>$value){
+        foreach ($data as $key => $value) {
             $where .= "$key like '%$value%' and ";
-        }      
+        }
         $where .= ' l.codigo >= 0 ';
         # Join das tabelas livro e autor
         $table = 'livro l join autor a on l.autor_codigo = a.codigo';
         $livros_array = (new Banco($table))->select(where: $where)->fetchAll();
         $livros = array();
-        foreach($livros_array as $livro) {
+        foreach ($livros_array as $livro) {
             $livros[] = new Livro(
-                                $livro['codigo'],
-                                $livro['titulo'],   
-                                $livro['ano'],
-                                $livro['editora'],
-                                $livro['edicao'],
-                                $livro['genero'],
-                                $livro['nome']
-            );    
+                $livro['codigo'],
+                $livro['titulo'],
+                $livro['ano'],
+                $livro['editora'],
+                $livro['edicao'],
+                $livro['genero'],
+                $livro['nome']
+            );
         }
 
         return $livros;
-
     }
 
 
-    public static function getByEmprestimo($codigo_emp) {
-        
-        
+    public static function getByEmprestimo($codigo_emp)
+    {
+
+
         # Join das tabelas livroxemprestimo e livro
         $table = 'livroxemprestimo le join livro l on le.livro_codigo = l.codigo join autor a on a.codigo = l.autor_codigo';
-        $livros_array = (new Banco($table))->select()->fetchAll();
+        $where = 'le.emprestimo_codigo = ?';
+        $params = array($codigo_emp);
+        $livros_array = (new Banco($table))->select(where: $where, params: $params)->fetchAll();
         $livros = array();
-        foreach($livros_array as $livro) {
+        foreach ($livros_array as $livro) {
             $livros[] = new Livro(
-                                $livro['codigo'],
-                                $livro['titulo'],   
-                                $livro['ano'],
-                                $livro['editora'],
-                                $livro['edicao'],
-                                $livro['genero'],
-                                $livro['nome']
-            );    
+                $livro['codigo'],
+                $livro['titulo'],
+                $livro['ano'],
+                $livro['editora'],
+                $livro['edicao'],
+                $livro['genero'],
+                $livro['nome']
+            );
         }
 
         return $livros;
     }
 
+    public static function byGrupo($campos)
+    {
+
+        # Join das tabelas livroxemprestimo e livro
+        $table = 'livro l join autor a on a.codigo = l.autor_codigo';
+        $group = $campos;
+        $livros_array = (new Banco($table))->select(group: $group)->fetchAll();
+        $livros = array();
+        foreach ($livros_array as $livro) {
+            $livros[] = new Livro(
+                $livro[$campos],
+            );
+        }
+
+        return $livros;
+    }
 }

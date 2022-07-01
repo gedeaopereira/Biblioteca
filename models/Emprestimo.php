@@ -36,7 +36,7 @@ class Emprestimo
             ->fetch();
  
         if($emp) {
-            return new Emp(
+            return new Emprestimo(
                 $emp['codigo'],
                 $emp['dataInicio'],
                 $emp['dataExpiracao'],

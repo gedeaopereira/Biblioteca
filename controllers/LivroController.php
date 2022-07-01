@@ -27,6 +27,22 @@ if (isset($_POST['cmd'])) {
 class LivroController{
 
     public function carregar () {
+        //SELECT `ano` FROM `livro` GROUP by ano;
+        $ano = Livro::byGrupo('ano');
+        $_COOKIE['ano'] = $ano;
+
+        //SELECT `editora` FROM `livro` GROUP by editora;
+        $editora = Livro::byGrupo('editora');
+        $_COOKIE['editora'] = $editora; 
+
+        //SELECT `genero` FROM `livro` GROUP by genero; 
+        $genero = Livro::byGrupo('genero');
+        $_COOKIE['genero'] = $genero;  
+
+        //SELECT `autor` FROM `livro` GROUP by autor;
+        $autor = Livro::byGrupo('autor');
+        $_COOKIE['autor'] = $autor;  
+
         require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/views/livro/Filtro.php');
         require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/views/livro/Cadastro.php');
     }
