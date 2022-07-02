@@ -33,7 +33,7 @@ class Banco
     {
         try {
             $stmt = $this->conn->prepare($query);
-            $result = $stmt->execute($params);
+            $stmt->execute($params);
             $error = $stmt->errorInfo();
             print_r($error);
             echo "$error[2] ... is the error reported by trigger\n";
