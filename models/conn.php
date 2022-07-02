@@ -33,7 +33,12 @@ class Banco
     {
         try {
             $stmt = $this->conn->prepare($query);
-            $stmt->execute($params);
+            $result = $stmt->execute($params);
+            if ($result === false) {
+                $error = $stmt->errorInfo();
+                print_r($error);
+                echo "$error[2] ... is the error reported by trigger\n";
+            }
             return $stmt;
         } catch (PDOException $e) {
             print_r($e);
