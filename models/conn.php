@@ -39,8 +39,8 @@ class Banco
             echo "$error[2] ... is the error reported by trigger\n";
             return $stmt;
         } catch (PDOException $e) {
-            print_r($e);
-            return $e;
+            //print_r($e);
+            //return $e;
         }
     }
 
