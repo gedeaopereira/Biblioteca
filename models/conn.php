@@ -34,9 +34,9 @@ class Banco
         try {
             $stmt = $this->conn->prepare($query);
             $stmt->execute($params);
-            $error = $stmt->errorInfo();
-            print_r($error);
-            echo "$error[2] ... is the error reported by trigger\n";
+            echo "\nPDOStatement::errorInfo():\n";
+            $arr = $stmt->errorInfo();
+            print_r($arr);
             return $stmt;
         } catch (PDOException $e) {
             //print_r($e);
