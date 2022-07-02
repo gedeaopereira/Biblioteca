@@ -39,8 +39,8 @@ class Banco
             print_r($arr);
             return $stmt;
         } catch (PDOException $e) {
-            //print_r($e);
-            //return $e;
+            print_r($e);
+            return $e;
         }
     }
 
