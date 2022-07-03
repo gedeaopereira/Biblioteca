@@ -31,16 +31,14 @@ class Banco
 
     public function execute($query, $params = [])
     {
+        //print_r($query);
+        //print_r($params);
+        $stmt = $this->conn->prepare($query);
         try {
-            $stmt = $this->conn->prepare($query);
             $stmt->execute($params);
-            echo "\nPDOStatement::errorInfo():\n";
-            $arr = $stmt->errorInfo();
-            print_r($arr);
             return $stmt;
         } catch (PDOException $e) {
-            print_r($e);
-            return $e;
+            return $stmt;
         }
     }
 
@@ -50,10 +48,13 @@ class Banco
         $binds = array_pad([], count($fields), '?');
 
         $query = 'INSERT INTO ' . $this->table . '(' . implode(',', $fields) . ') values (' . implode(',', $binds) . ')';
-        print_r($query);
-        $this->execute($query, array_values($values));
-
-        return $this->conn->lastInsertId();
+        $valido = $this->execute($query, array_values($values));
+        if ($valido->errorInfo()[0]>0) {
+            print_r($valido->errorInfo());
+            return $valido->errorInfo();
+        } else {
+            return $this->conn->lastInsertId();
+        }
     }
 
     public function select($columns = [], $where = null, $params = [], $order = null, $limit = null, $group = null)

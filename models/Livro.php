@@ -78,7 +78,8 @@ class Livro
         $table = 'livroxemprestimo le join livro l on le.livro_codigo = l.codigo join autor a on a.codigo = l.autor_codigo';
         $where = 'le.emprestimo_codigo = ?';
         $params = array($codigo_emp);
-        $livros_array = (new Banco($table))->select(where: $where, params: $params)->fetchAll();
+        $order = 'datainicio DESC';
+        $livros_array = (new Banco($table))->select(where: $where, params: $params,order:$order)->fetchAll();
         $livros = array();
         foreach ($livros_array as $livro) {
             $livros[] = new Livro(
