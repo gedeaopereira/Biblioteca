@@ -32,7 +32,7 @@ class Banco
     public function execute($query, $params = [])
     {
         //print_r($query);
-        //print_r($params);
+       // print_r($params);
         $stmt = $this->conn->prepare($query);
         try {
             $stmt->execute($params);
@@ -66,7 +66,6 @@ class Banco
         $group = strlen($group) ? ' GROUP BY ' . $group : '';
 
         $query = 'select ' . $columns . ' from ' . $this->table . '' . $where . '' . $order . '' . $limit . '' . $group;
-
         return $this->execute($query, $params);
     }
 

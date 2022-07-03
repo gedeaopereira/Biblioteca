@@ -1,8 +1,15 @@
-$(document).ready( function () {
-    $('#tabela_livros').DataTable();
+$(document).ready(function () {
+
+    $('#tabela_livros').DataTable({
+        "language": {
+            "sUrl": "//cdn.datatables.net/plug-ins/1.12.1/i18n/pt-BR.json"
+        }
+    });
+
+
     selected = [];
 
-    $('#realizarEmprestimo').submit(function(e) {
+    $('#realizarEmprestimo').submit(function (e) {
         e.preventDefault();
         let cpf_usuario = $("#cpf_usuario").unmask().val();
         let cmd = 'realizarEmprestimo';
@@ -14,11 +21,11 @@ $(document).ready( function () {
                 selected: selected,
                 cmd: cmd
             },
-            beforeSend: function() {
+            beforeSend: function () {
                 $('.main').html('');
                 $('#Caregando').css("display", "block");
             },
-            success: function(response) {
+            success: function (response) {
                 $('.main').html(response);
                 $('#Caregando').css("display", "none");
                 if (response == false) {
@@ -45,19 +52,19 @@ $(document).ready( function () {
         });
     });
 
-    
-} );
+
+});
 
 var selected = [];
-function select (cod) {
-    let id = 'row_' + cod; 
-    let el = document.getElementById(id); 
-    if(selected.includes(cod)) {
+function select(cod) {
+    let id = 'row_' + cod;
+    let el = document.getElementById(id);
+    if (selected.includes(cod)) {
         selected = selected.filter(e => e !== cod);
         el.classList.remove('selected');
     } else {
         selected.push(cod);
-        el.classList.add('selected'); 
+        el.classList.add('selected');
     }
 }
 

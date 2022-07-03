@@ -24,6 +24,12 @@ if (isset($_POST['cmd'])) {
         case 'remover':
             $controlLivro->remover($_POST['Dados']);
             break;
+        case 'alterar':
+            $controlLivro->alterar($_POST['Dados']);
+            break;
+        case 'livroByCodigo':
+            $controlLivro->livroByCodigo($_POST['Dados']);
+            break;
     }
 } else {
     $cmd = null;
@@ -53,7 +59,7 @@ class LivroController
         $_COOKIE['autor'] = $autor;
 
         require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/views/livro/Filtro.php');
-        require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/views/livro/Cadastro.php');
+        //require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/views/livro/Cadastro.php');
     }
 
     public function listar($data = null)
@@ -80,11 +86,26 @@ class LivroController
         self::carregar();
     }
 
+    public function alterar($dados)
+    {
+
+        Livro::alterar($dados);
+
+        self::carregar();
+    }
+    
     public function remover($Dados)
     {
 
         Livro::remover($Dados);
 
         self::carregar();
+    }
+
+    public function livroByCodigo($Dados)
+    {
+        $Livro = Livro::livroByCodigo($Dados);
+        header('Content-Type: application/json');
+        echo json_encode($Livro);
     }
 }

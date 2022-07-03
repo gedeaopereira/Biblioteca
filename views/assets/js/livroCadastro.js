@@ -2,12 +2,15 @@ $(document).ready(function () {
 
     $('.cadastrarLivrobnt').on('click', function (e) {
         $('#dadosLivroLabel').text('Cadastro de livro');
-        $('#editora').val();
-        $('#ano').val();
-        $('#edicao').val();
-        $('#genero').val();
-        $('#autor').val();
-        $('.dadosLivro').attr('id', 'cadastrarDadosLivro').text('Cadastar');
+        $('#Dadostitulo').val('');
+        $('#Dadoseditora').val('');
+        $('#Dadosano').val('');
+        $('#Dadosedicao').val('');
+        $('#Dadosgenero').val('');
+        $('#Dadosautor').val('');
+        $('.dadosLivro').attr('id', 'cadastrarDadosLivro').attr('codigo', null).text('Cadastar').on('click', function (e) {
+            cadastrarLivro();
+        });;
         $('.dadosLivro').attr("disabled", true);
         $('#dadosLivro input, #dadosLivro select').each(function () {
             if ($(this).val() == '') {
@@ -16,32 +19,56 @@ $(document).ready(function () {
         });
     });
 
-    $('#dadosLivroLabel').text('Alterar livro');
-    $('#editora').val();
-    $('#ano').val();
-    $('#edicao').val();
-    $('#genero').val();
-    $('#autor').val();
-    $('.dadosLivro').attr('id', 'cadastrarDadosLivro').text('Alterar');
-    $('.dadosLivro').attr("disabled", true);
-    $('#dadosLivro input, #dadosLivro select').each(function () {
-        if ($(this).val() == '') {
-            $(this).css('border-color', '');
-        }
-    });
+    $('.editarLivrobnt').on('click', function (e) {
+        $('#Dadostitulo').val('');
+        $('#Dadoseditora').val('');
+        $('#Dadosano').val('');
+        $('#Dadosedicao').val('');
+        $('#Dadosgenero').val('');
+        $('#Dadosautor').val('');
+        $('.dadosLivro').attr('codigo', null);
+        let Dados = {};
+        Dados['codigo'] = $(this).attr('codigo');
+        $.ajax({
+            type: "POST",
+            url: url + "/controllers/LivroController.php",
+            data: { Dados: Dados, cmd: 'livroByCodigo' },
+            beforeSend: function () {
+                $('#Caregando').css("display", "block");
+            },
+            success: function (data) {
+                livro = data[0];
+                console.log(livro['titulo']);
+                $('#Dadostitulo').val(livro.titulo);
+                $('#Dadoseditora').val(livro['editora']);
+                $('#Dadosano').val(livro['ano']);
+                $('#Dadosedicao').val(livro['edicao']);
+                $('#Dadosgenero').val(livro['genero']);
+                $('#Dadosautor').val(livro['autor_codigo']);
+                $('#dadosLivroLabel').text('Alterar livro');
+                $('.dadosLivro').attr('id', 'alterarDadosLivro').attr('codigo', livro['codigo']).text('Alterar').on('click', function (e) {
+                    alterarLivro();
+                });;
+                $('.dadosLivro').attr("disabled", false);
+                $('#dadosLivro input, #dadosLivro select').each(function () {
+                    if ($(this).val() == '') {
+                        $(this).css('border-color', '');
+                    }
+                });
 
-    $('#cadastrarDadosLivro').on('click', function (e) {
-        Cadastrar();
-    });
 
+                $('#Caregando').css("display", "none");
+            },
+            error: function (request, jqXHR, textStatus, errorThrown) {
+
+                $('#Caregando').css("display", "none");
+            }
+        });
+    });
 
 });
 
 $(document).on('keydown', '[ano]', function (e) {
-
-    var digit = e.key.replace(/\D/g, '');
-
-    var value = $(this).val().replace(/\D/g, '');
 
     $(this).mask('0000')
 });
@@ -65,7 +92,7 @@ $('#dadosLivro input, #dadosLivro select').on("change blur keyup", function () {
     }
 })
 
-function Cadastrar() {
+function cadastrarLivro() {
 
     let Dados = {};
     if ($('#Dadostitulo').val() != '') {
@@ -94,6 +121,7 @@ function Cadastrar() {
             $('#Caregando').css("display", "block");
         },
         success: function (response) {
+            console.log(response);
             $("#dadosLivro .fechar").click();
             $('#conteudo').html(response);
             $('#Caregando').css("display", "none");
@@ -105,8 +133,51 @@ function Cadastrar() {
     });
 
 }
+
+function alterarLivro() {
+
+    let Dados = {};
+    Dados['codigo'] = $('#alterarDadosLivro').attr('codigo');
+    if ($('#Dadostitulo').val() != '') {
+        Dados['titulo'] = $('#Dadostitulo').val();
+    }
+    if ($('#Dadoseditora').val() != '') {
+        Dados['editora'] = $('#Dadoseditora').val();
+    }
+    if ($('#Dadosano').val() != '') {
+        Dados['ano'] = $('#Dadosano').val();
+    }
+    if ($('#Dadosedicao').val() != '') {
+        Dados['edicao'] = $('#Dadosedicao').val();
+    }
+    if ($('#Dadosgenero').val() != '') {
+        Dados['genero'] = $('#Dadosgenero').val();
+    }
+    if ($('#Dadosautor').val() != '') {
+        Dados['autor_codigo '] = $('#Dadosautor').val();
+    }
+    $.ajax({
+        type: "POST",
+        url: url + "/controllers/LivroController.php",
+        data: { Dados: Dados, cmd: 'alterar' },
+        beforeSend: function () {
+            $('#Caregando').css("display", "block");
+        },
+        success: function (response) {
+            $("#dadosLivro .fechar").click();
+            $('#conteudo').html(response);
+            $('#Caregando').css("display", "none");
+        },
+        error: function (request, jqXHR, textStatus, errorThrown) {
+
+            $('#Caregando').css("display", "none");
+        }
+    });
+
+}
+
 $('.removerLivrobnt').on('click', function (e) {
-    $('.removerLivroComfirmarBnt').attr('codigo',$(this).attr('codigo')) ;
+    $('.removerLivroComfirmarBnt').attr('codigo', $(this).attr('codigo'));
     $('.tituloLivro').text($(this).attr('titulo'));
 });
 

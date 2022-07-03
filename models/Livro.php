@@ -79,7 +79,7 @@ class Livro
         $where = 'le.emprestimo_codigo = ?';
         $params = array($codigo_emp);
         $order = 'datainicio DESC';
-        $livros_array = (new Banco($table))->select(where: $where, params: $params,order:$order)->fetchAll();
+        $livros_array = (new Banco($table))->select(where: $where, params: $params, order: $order)->fetchAll();
         $livros = array();
         foreach ($livros_array as $livro) {
             $livros[] = new Livro(
@@ -101,28 +101,48 @@ class Livro
         # Join das tabelas autor e livro
         $table = 'livro l join autor a on a.codigo = l.autor_codigo';
         $group = $campo;
-        
+
         $livros = (new Banco($table))->select(group: $group, columns: $columns)->fetchALL(PDO::FETCH_ASSOC);
         return $livros;
+    }
+
+    public static function livroByCodigo($campo)
+    {
+        $params[0] = $campo['codigo'];
+        $table = 'livro';
+        $where = 'codigo = ?';
+        $livro = (new Banco($table))->select(where: $where, params: $params)->fetchALL(PDO::FETCH_ASSOC);
+
+        return $livro;
     }
 
     public static function cadastrar($dados)
     {
         $table = 'livro';
-        
+
         (new Banco($table))->insert($dados);
     }
+
+    public static function alterar($dados)
+    {
+        $table = 'livro';
+        $where = 'codigo = ?';
+        (new Banco($table))
+            ->update(columns: array_keys($dados), values: array_values($dados), where: $where, params: [$dados['codigo']]);
+    }
+
     public static function remover($Dados)
     {
         $table = 'livro';
-       
+
         (new Banco($table))->remove($Dados);
     }
 
-    public static function getDisponiveis() {
-        $where = 'l.codigo not in (select livro_codigo from livroxemprestimo join emprestimo on codigo = emprestimo_codigo where datadevolucao is null)';        
+    public static function getDisponiveis()
+    {
+        $where = 'l.codigo not in (select livro_codigo from livroxemprestimo join emprestimo on codigo = emprestimo_codigo where datadevolucao is null)';
         $table = 'autor a join livro l on l.autor_codigo = a.codigo';
-        $livros_array = (new Banco($table))->select(where:$where)->fetchAll();
+        $livros_array = (new Banco($table))->select(where: $where)->fetchAll();
         $livros = array();
         foreach ($livros_array as $livro) {
             $livros[] = new Livro(
@@ -134,8 +154,7 @@ class Livro
                 $livro['genero'],
                 $livro['nome']
             );
-        }        
+        }
         return $livros;
     }
-    
 }

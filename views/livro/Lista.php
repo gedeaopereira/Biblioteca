@@ -15,7 +15,7 @@
             </div>
             <div class="modal-body">
                 <div class="form-group">
-                    <label for="titulo">Editora</label>
+                    <label for="titulo">Titulo</label>
                     <input type="text" class="form-control" id="Dadostitulo" placeholder="Titulo" required>
                 </div>  
                 <div class="form-group">
@@ -102,7 +102,7 @@
                         </div>
                     </div>
                     <a data-bs-toggle="modal" titulo="<?php echo $livro->titulo ?>" codigo="<?php echo $livro->codigo ?>" data-bs-target="#removerLivro" class="btn btn-danger removerLivrobnt">Remover</a>
-                    <a data-bs-toggle="modal" data-bs-target="#dadosLivro" class="btn btn-primary editarLivrobnt">Editar</a>
+                    <a data-bs-toggle="modal" data-bs-target="#dadosLivro" codigo="<?php echo $livro->codigo ?>" class="btn btn-primary editarLivrobnt">Editar</a>
                 </div>
             </div>
         </div>
