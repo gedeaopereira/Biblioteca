@@ -38,6 +38,7 @@ class Banco
             $stmt->execute($params);
             return $stmt;
         } catch (PDOException $e) {
+            print_r($e);
             return $stmt;
         }
     }
@@ -62,7 +63,7 @@ class Banco
         $columns = count($columns) > 0 ? implode(',', $columns) : '*';
         $where = strlen($where) ? ' where ' . $where : '';
         $order = strlen($order) ? ' order by ' . $order : '';
-        $limit = strlen($order) ? ' limit ' . $order : '';
+        $limit = strlen($limit) ? ' limit ' . $limit : '';
         $group = strlen($group) ? ' GROUP BY ' . $group : '';
 
         $query = 'select ' . $columns . ' from ' . $this->table . '' . $where . '' . $order . '' . $limit . '' . $group;
