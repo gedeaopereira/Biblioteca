@@ -37,11 +37,11 @@ class Emprestimo
         if($emp) {
             return new Emprestimo(
                 $emp['codigo'],
-                $emp['datainicio'],
-                $emp['dataexpiracao'],
+                new DateTime($emp['datainicio']),
+                new DateTime($emp['dataexpiracao']),
                 $emp['funcionario_cpf'],
                 $emp['usuario_cpf'],
-                $emp['datadevolucao'],
+                new DateTime($emp['datadevolucao']),
             );
         }
         return null;
@@ -50,8 +50,9 @@ class Emprestimo
     public static function getByCpf($cpf) {
         $where = 'usuario_cpf = ?';
         $params = array($cpf);
+        $order = 'datainicio DESC';
         $emps = (new Banco('emprestimo join funcionario on cpf = funcionario_cpf'))
-            ->select(where:$where, params:$params)
+            ->select(where:$where, params:$params, order:$order)
             ->fetchAll();
         
         $result = array();
@@ -77,6 +78,11 @@ class Emprestimo
         $emp->devolver();
     }
 
+    public static function renovacao($codigo){
+        $emp = self::getFromCodigo($codigo);
+        $emp->renovar();
+    }
+
     public static function realizar($funcionarioCpf, $usuarioCpf, $codigosLivros) {
         $table = 'emprestimo';
         $dados = Array(
@@ -84,6 +90,9 @@ class Emprestimo
             'usuario_cpf' => $usuarioCpf,            
         );
         $codEmprestimo = (new Banco($table))->insert($dados);
+        print_r("Código do emp");
+        print_r("$codEmprestimo");
+
 
         $table = 'livroxemprestimo';
         foreach($codigosLivros as $codLivro) {
@@ -109,6 +118,15 @@ class Emprestimo
         $params = array($this->codigo);
         $emp = (new Banco('emprestimo'))
             ->update(columns: ['datadevolucao'], values: [$dataDevolucao], where:$where, params:$params)
+            ->fetch();
+    }
+
+    public function renovar() {
+        $dataExpiracao = $this->dataExpiracao->add(new DateInterval('P7D'))->format('Y-m-d') ; 
+        $where = 'codigo = ?';
+        $params = array($this->codigo);
+        $emp = (new Banco('emprestimo'))
+            ->update(columns: ['dataexpiracao'], values: [$dataExpiracao], where:$where, params:$params)
             ->fetch();
     }
 

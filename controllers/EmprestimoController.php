@@ -13,9 +13,11 @@ if (isset($_POST['cmd'])) {
         case 'listar':
             $controlEmp->listar($_POST['cpf']);
             break;
-        
         case 'registrarDevolucao':
             $controlEmp->registrarDevolucao($_POST['codigo'], $_POST['cpf']);
+            break;
+        case 'renovar':
+            $controlEmp->renovar($_POST['codigo'], $_POST['cpf']);
             break;
     }    
 } else {
@@ -39,6 +41,10 @@ class EmpController{
     public function registrarDevolucao ($codigo, $cpf){
         $emps = Emprestimo::registrarDevolucao($codigo);
 
+        self::listar($cpf);
+    }
+    public function renovar ($codigo, $cpf){
+        $emps = Emprestimo::renovacao($codigo);
         self::listar($cpf);
     }
 

@@ -62,3 +62,24 @@ function registrarDevolucao(cod, cpf){
      alert( "error" );
     });   
 }
+
+function renovar(cod, cpf){
+    $.ajax({
+        type: "POST",
+        url: url + "/controllers/EmprestimoController.php",
+        data: {codigo: cod, cpf: cpf, cmd: 'renovar'},
+        beforeSend: function() {
+            $('.listaEmprestimos').html('');
+            $('#Caregando').css("display", "block");
+        },
+        success: function(response) {
+            $('.listaEmprestimos').html(response);
+            $('#Caregando').css("display", "none");
+        },
+        error: function(request, jqXHR, textStatus, errorThrown) {
+            $('#Caregando').css("display", "none");
+        }
+    })  .fail(function() {
+     alert( "error" );
+    });   
+}

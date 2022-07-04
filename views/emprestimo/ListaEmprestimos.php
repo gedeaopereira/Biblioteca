@@ -11,7 +11,8 @@ $emps = $_COOKIE['emps'];
                 <p class="col"><strong>Data Devolução</strong></p>
                 <p class="col"><strong>Situação</strong></p>
                 <p class="col"><strong>Funcionário</strong></p>
-                <p class="col"><strong>Registrar Devolução</strong></p>
+                <p class="col"><strong>Devolução</strong></p>
+                <p class="col"><strong>Renovação</strong></p>
                 <p class="col"></p>
             </div>
         </li>
@@ -41,6 +42,11 @@ $emps = $_COOKIE['emps'];
                     <?php } ?>
                 </div>
                 <div class="col">
+                    <?php if ($emp->dataDevolucao == null) { ?>
+                        <button class="btn btn-success" onclick="renovar(<?php echo $emp->codigo . ', ' . $emp->usuarioCpf; ?>)">Renovar</button>
+                    <?php } ?>
+                </div>
+                <div class="col">
                     <button class="btn btn-primary" type="button" onclick="toggleLivros('livros<?php echo $emp->codigo ?>')">
                         <i class="fa-solid fa-angle-down"></i>
                     </button>       
@@ -48,7 +54,6 @@ $emps = $_COOKIE['emps'];
 
                 </div>
 
-                
                 <div class="" id="livros<?php echo $emp->codigo ?>" style="display: none;">
                     <?php foreach ($emp->livros as $livro) { ?>
                         <div class="card small">
