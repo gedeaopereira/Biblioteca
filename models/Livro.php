@@ -135,7 +135,9 @@ class Livro
     {
         $table = 'livro';
 
-        (new Banco($table))->remove($Dados);
+        $retorno = (new Banco($table))->remove($Dados);
+        print_r($retorno->errorInfo());
+        print_r($retorno);
     }
 
     public static function getDisponiveis()

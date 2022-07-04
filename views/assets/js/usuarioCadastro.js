@@ -153,7 +153,7 @@ function alterarUsuario() {
 }
 
 $('.removerUsuariobnt').on('click', function (e) {
-    $('.removerUsuarioComfirmarBnt').attr('cpf', $(this).attr('cpf'));
+    $('.removerUsuarioComfirmarBnt').attr('cpf',$(this).attr('cpf'));
     $('.tituloUsuario').text($(this).attr('titulo'));
 });
 

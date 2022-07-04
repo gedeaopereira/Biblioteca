@@ -120,6 +120,7 @@ class Usuario
 
         $retorno = (new Banco($table))->remove($Dados);
         print_r($retorno->errorInfo());
+        print_r($retorno);
     }
 
     public static function usuarioBycpf($campo)
