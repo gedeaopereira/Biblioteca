@@ -19,19 +19,20 @@ class Usuario
     public static function login($cpf, $senha)
     {
         $usuario = self::getFromCpf($cpf);
-        if(! is_null($usuario) && $senha ==  $usuario->senha){
+        if (!is_null($usuario) && $senha ==  $usuario->senha) {
             return $usuario;
         }
         return null;
     }
 
-    public static function getFromCpf($cpf) {
+    public static function getFromCpf($cpf)
+    {
         $where = 'cpf = ?';
         $params = array($cpf);
         $usuario = (new Banco('usuario'))
             ->select(where: $where, params: $params)
             ->fetch();
-        if($usuario) {
+        if ($usuario) {
             return new Usuario(
                 $usuario['cpf'],
                 $usuario['nome'],
@@ -42,43 +43,92 @@ class Usuario
         return null;
     }
 
-    public function getCpf()
+
+    public static function fetchAll()
     {
-        return  $this->cpf;
+        # Join das tabelas usuario e autor
+        $table = 'usuario';
+        $usuarios_array = (new Banco($table))->select()->fetchAll();
+        $usuarios = array();
+        foreach ($usuarios_array as $usuario) {
+            $usuarios[] = new usuario(
+                $usuario['cpf'],
+                $usuario['nome'],
+                $usuario['senha'],
+                $usuario['endereco'],
+            );
+        }
+
+        return $usuarios;
     }
 
-    public function getNome()
+    public static function filter($data)
     {
-        return  $this->nome;
+        $where = '';
+        foreach ($data as $key => $value) {
+            $where .= "$key like '%$value%' and ";
+        }
+        $where .= ' cpf >= 0 ';
+        # Join das tabelas usuario e autor
+        $table = 'usuario';
+        $usuarios_array = (new Banco($table))->select(where: $where)->fetchAll();
+        $usuarios = array();
+        foreach ($usuarios_array as $usuario) {
+            $usuarios[] = new usuario(
+                $usuario['cpf'],
+                $usuario['nome'],
+                $usuario['senha'],
+                $usuario['endereco'],
+            );
+        }
+
+        return $usuarios;
     }
 
-    public function getSenha()
+
+    public static function byGrupo($campo, $columns = [])
     {
-        return  $this->senha;
+        # Join das tabelas autor e usuario
+        $table = 'usuario';
+        $group = $campo;
+
+        $usuarios = (new Banco($table))->select(group: $group, columns: $columns)->fetchALL(PDO::FETCH_ASSOC);
+        return $usuarios;
     }
 
-    public function getEndereco()
+
+    public static function cadastrar($dados)
     {
-        return  $this->endereco;
+        $table = 'usuario';
+
+        (new Banco($table))->insert($dados);
     }
 
-    public function setCpf($cpf)
+    public static function alterar($dados)
     {
-        $this->cpf = $cpf;
+        $cpfOld = $dados['cpfOld'];
+        unset($dados['cpfOld']);
+        $table = 'usuario';
+        $where = 'cpf = ?';
+        (new Banco($table))
+            ->update(columns: array_keys($dados), values: array_values($dados), where: $where, params: [$cpfOld]);
     }
 
-    public function setNome($nome)
+    public static function remover($Dados)
     {
-        $this->nome = $nome;
+        $table = 'usuario';
+
+        $retorno = (new Banco($table))->remove($Dados);
+        print_r($retorno->errorInfo());
     }
 
-    public function setSenha($senha)
+    public static function usuarioBycpf($campo)
     {
-        $this->senha = $senha;
-    }
+        $params[0] = $campo['cpf'];
+        $table = 'usuario';
+        $where = 'cpf = ?';
+        $usuario = (new Banco($table))->select(where: $where, params: $params)->fetchALL(PDO::FETCH_ASSOC);
 
-    public function setEndereco($endereco)
-    {
-        $this->endereco = $endereco;
+        return $usuario;
     }
 }

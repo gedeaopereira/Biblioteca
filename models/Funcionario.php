@@ -1,5 +1,5 @@
 <?php
-
+require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/models/conn.php');
 class Funcionario
 {
     public $cpf;
@@ -11,6 +11,45 @@ class Funcionario
         $this->cpf = $cpf;
         $this->nome = $nome;
         $this->senha = $senha;
+    }
+
+    public static function fetchAll()
+    {
+        # Join das tabelas funcionario e autor
+        $table = 'funcionario';
+        $funcionarios_array = (new Banco($table))->select()->fetchAll();
+        $funcionarios = array();
+        foreach ($funcionarios_array as $funcionario) {
+            $funcionarios[] = new funcionario(
+                $funcionario['cpf'],
+                $funcionario['nome'],
+                $funcionario['senha'],
+            );
+        }
+
+        return $funcionarios;
+    }
+
+    public static function filter($data)
+    {
+        $where = '';
+        foreach ($data as $key => $value) {
+            $where .= "$key like '%$value%' and ";
+        }
+        $where .= ' cpf >= 0 ';
+        # Join das tabelas funcionario e autor
+        $table = 'funcionario';
+        $funcionarios_array = (new Banco($table))->select(where: $where)->fetchAll();
+        $funcionarios = array();
+        foreach ($funcionarios_array as $funcionario) {
+            $funcionarios[] = new funcionario(
+                $funcionario['cpf'],
+                $funcionario['nome'],
+                $funcionario['senha'],
+            );
+        }
+
+        return $funcionarios;
     }
 
 
@@ -39,34 +78,50 @@ class Funcionario
         return null;
     }
 
-
-    public function getCpf()
+    public static function byGrupo($campo, $columns = [])
     {
-        return  $this->cpf;
+        # Join das tabelas autor e funcionario
+        $table = 'funcionario';
+        $group = $campo;
+
+        $funcionarios = (new Banco($table))->select(group: $group, columns: $columns)->fetchALL(PDO::FETCH_ASSOC);
+        return $funcionarios;
     }
 
-    public function getNome()
+
+    public static function cadastrar($dados)
     {
-        return  $this->nome;
+        $table = 'funcionario';
+
+        (new Banco($table))->insert($dados);
     }
 
-    public function getSenha()
+    public static function alterar($dados)
     {
-        return  $this->senha;
+        $cpfOld = $dados['cpfOld'];
+        unset($dados['cpfOld']);
+        $table = 'funcionario';
+        $where = 'cpf = ?';
+        (new Banco($table))
+            ->update(columns: array_keys($dados), values: array_values($dados), where: $where, params: [$cpfOld]);
     }
 
-    public function setCpf($cpf)
+    public static function remover($Dados)
     {
-        $this->cpf = $cpf;
+        $table = 'funcionario';
+
+        $retorno = (new Banco($table))->remove($Dados);
+        print_r($retorno->errorInfo());
     }
 
-    public function setNome($nome)
+    public static function funcionarioBycpf($campo)
     {
-        $this->nome = $nome;
-    }
+        $params[0] = $campo['cpf'];
+        $table = 'funcionario';
+        $where = 'cpf = ?';
+        $funcionario = (new Banco($table))->select(where: $where, params: $params)->fetchALL(PDO::FETCH_ASSOC);
 
-    public function setSenha($senha)
-    {
-        $this->senha = $senha;
+        return $funcionario;
     }
 }
+

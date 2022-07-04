@@ -22,10 +22,10 @@ require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/models/Funcionario.php');
                 <a class="nav-link" href="#" onclick="Navegacao('livros')">Livros</a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" href="#">Usuários</a>
+                <a class="nav-link" href="#" onclick="Navegacao('usuarios')">Usuários</a>
             </li>
             <li class="nav-item">
-                <a class="nav-link"href="#">Funcionários</a>
+                <a class="nav-link"href="#" onclick="Navegacao('funcionarios')">Funcionários</a>
             </li>
             <div class="form-group" >
                 <button type="submit" id="logout" class="btn btn-primary">Sair</button>

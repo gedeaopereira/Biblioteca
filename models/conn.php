@@ -32,7 +32,7 @@ class Banco
     public function execute($query, $params = [])
     {
         //print_r($query);
-       // print_r($params);
+        //print_r($params);
         $stmt = $this->conn->prepare($query);
         try {
             $stmt->execute($params);
@@ -84,9 +84,6 @@ class Banco
 
     public function remove($values)
     {
-
-        $fields =  array_keys($values);
-
         $query = 'DELETE FROM ' .  $this->table . ' where ' .  implode(" = ? and ", array_keys($values)) . " = ? ';'";
         return $this->execute($query, array_values($values));
     }

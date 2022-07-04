@@ -19,10 +19,6 @@ $(document).ready(function () {
         Logout();
     });
 
-    $("#Tabela_Fipe").click(function () {
-        cmd = "Tabela_Fipe";
-        Navegacao();
-    });
 });
 
 $(document).on('keydown', '[data-mask-for-cpf]', function (e) {
