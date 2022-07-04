@@ -38,7 +38,6 @@ $(document).ready(function () {
             },
             success: function (data) {
                 livro = data[0];
-                console.log(livro['titulo']);
                 $('#Dadostitulo').val(livro.titulo);
                 $('#Dadoseditora').val(livro['editora']);
                 $('#Dadosano').val(livro['ano']);

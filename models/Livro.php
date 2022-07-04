@@ -78,6 +78,7 @@ class Livro
         $table = 'livroxemprestimo le join livro l on le.livro_codigo = l.codigo join autor a on a.codigo = l.autor_codigo';
         $where = 'le.emprestimo_codigo = ?';
         $params = array($codigo_emp);
+
         $livros_array = (new Banco($table))->select(where: $where, params: $params)->fetchAll();
         $livros = array();
         foreach ($livros_array as $livro) {
@@ -134,7 +135,9 @@ class Livro
     {
         $table = 'livro';
 
-        (new Banco($table))->remove($Dados);
+        $retorno = (new Banco($table))->remove($Dados);
+        print_r($retorno->errorInfo());
+        print_r($retorno);
     }
 
     public static function getDisponiveis()

@@ -8,4 +8,10 @@
     <a onclick="Navegacao('livros')" class="btn btn-primary">
         Livros
     </a>
+    <a onclick="Navegacao('usuarios')" class="btn btn-primary">
+        Usuarios
+    </a>
+    <a onclick="Navegacao('funcionarios')" class="btn btn-primary">
+        Funcionarios
+    </a>
 </main>
