@@ -110,9 +110,9 @@ class Funcionario
     {
         $table = 'funcionario';
 
-        $retorno = (new Banco($table))->remove($Dados);
-        print_r($retorno->errorInfo());
-        print_r($retorno);
+        $retorno = (new Banco($table))->removefunuser($Dados);
+        //print_r($retorno->errorInfo());
+       // print_r($retorno);
     }
 
     public static function funcionarioBycpf($campo)

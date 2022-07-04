@@ -50,7 +50,7 @@ class Banco
 
         $query = 'INSERT INTO ' . $this->table . '(' . implode(',', $fields) . ') values (' . implode(',', $binds) . ')';
         $valido = $this->execute($query, array_values($values));
-        if ($valido->errorInfo()[0]>0) {
+        if ($valido->errorInfo()[0] > 0) {
             print_r($valido->errorInfo());
             return $valido->errorInfo();
         } else {
@@ -87,5 +87,11 @@ class Banco
     {
         $query = 'DELETE FROM ' .  $this->table . ' where ' .  implode(" = ? and ", array_keys($values)) . " = ? ';'";
         return $this->execute($query, array_values($values));
+    }
+
+    public function removefunuser($values,$params=[])
+    {
+        $query = 'DELETE FROM ' .  $this->table . ' where cpf = ' . array_values($values)[0];
+        return $this->execute($query,$params);
     }
 }
