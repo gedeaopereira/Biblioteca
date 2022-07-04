@@ -50,8 +50,9 @@ class Emprestimo
     public static function getByCpf($cpf) {
         $where = 'usuario_cpf = ?';
         $params = array($cpf);
+        $order = 'datainicio DESC';
         $emps = (new Banco('emprestimo join funcionario on cpf = funcionario_cpf'))
-            ->select(where:$where, params:$params)
+            ->select(where:$where, params:$params,order:$order)
             ->fetchAll();
         
         $result = array();
