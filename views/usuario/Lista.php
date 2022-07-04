@@ -27,7 +27,7 @@
                 </div>
                 <div class="form-group">
                     <label for="endereco">Endereço</label>
-                    <input type="text" class="form-control" id="DadosEndereco" placeholder="Endereço" re>
+                    <input type="text" class="form-control" id="DadosEndereco" placeholder="Endereço" required>
                 </div>
 
                 <span id="Fail"></span>
