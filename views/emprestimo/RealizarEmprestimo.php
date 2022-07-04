@@ -1,47 +1,45 @@
-<div>
-<?php 
+<?php
 
-    $livros = $_COOKIE['livros'];
+$livros = $_COOKIE['livros'];
 ?>
-    <div>
-    <form id="realizarEmprestimo">
-        <div class="form-group">
-            <label for="cpf">Insira o CPF do Usuário</label>
-            <input type="text" class="form-control" id="cpf_usuario" placeholder="123456789" data-mask-for-cpf>
-        </div>
-        <button type="submit" id="Buscar" class="btn btn-success">Realizar</button>
-    </form>
-    </div>
-    <div>
-        <p>Selecione os livros desejados</p>
-        <table id="tabela_livros" class="display">
-            <thead>
-                <tr>
-                    <th>Código</th>
-                    <th>Título</th>
-                    <th>Editora</th>
-                    <th>Ano</th>
-                    <th>Edição</th>
-                    <th>Gênero</th>
-                    <th>Autor</th>
+<h2>Selecione os livros desejados</h2>
+<table id="tabela_livros" class="display shadow p-3">
+    <thead>
+        <tr>
+            <th>Código</th>
+            <th>Título</th>
+            <th>Editora</th>
+            <th>Ano</th>
+            <th>Edição</th>
+            <th>Gênero</th>
+            <th>Autor</th>
 
-                </tr>
-            </thead>
-            <tbody>
-                    <?php foreach ($livros as $livro) { ?>
-                        <tr onclick="select(<?php echo $livro->codigo?>)" id="row_<?php echo $livro->codigo?>" >
-                            <td><?php echo $livro->codigo?></td>
-                            <td><?php echo $livro->titulo?></td>
-                            <td><?php echo $livro->editora?></td>
-                            <td><?php echo $livro->ano?></td>
-                            <td><?php echo $livro->edicao?></td>
-                            <td><?php echo $livro->genero?></td>
-                            <td><?php echo $livro->autor?></td>
-                        </tr>
-                    <?php } ?>
-                    </tr>
-            </tbody>
-        </table>
+        </tr>
+    </thead>
+    <tbody>
+        <?php foreach ($livros as $livro) { ?>
+            <tr onclick="select(<?php echo $livro->codigo ?>)" id="row_<?php echo $livro->codigo ?>">
+                <td><?php echo $livro->codigo ?></td>
+                <td><?php echo $livro->titulo ?></td>
+                <td><?php echo $livro->editora ?></td>
+                <td><?php echo $livro->ano ?></td>
+                <td><?php echo $livro->edicao ?></td>
+                <td><?php echo $livro->genero ?></td>
+                <td><?php echo $livro->autor ?></td>
+            </tr>
+        <?php } ?>
+        </tr>
+    </tbody>
+</table>
+<div class="row shadow-lg p-3">
+    <div class="col-md-3">
+        <form id="realizarEmprestimo">
+            <div class="form-group my-3">
+                <label for="cpf">Insira o CPF do Usuário</label>
+                <input type="text" class="form-control" id="cpf_usuario" placeholder="123.456.789.99" data-mask-for-cpf>
+            </div>
+            <button type="submit" disabled id="Buscar" class="btn btn-success">Realizar</button>
+        </form>
     </div>
 </div>
-
+<script type="text/javascript" src="/Biblioteca/views/assets/js/realizarEmprestimo.js"></script>

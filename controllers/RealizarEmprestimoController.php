@@ -1,4 +1,4 @@
-<div class="main">
+
 <?php 
 require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/models/Livro.php');
 require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/models/Emprestimo.php');
@@ -37,11 +37,16 @@ class RealizarEmpController{
         $livros = Livro::getDisponiveis();
         $_COOKIE['livros'] = $livros;
         require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/views/emprestimo/RealizarEmprestimo.php');
+ 
     }
 
     public function realizar ($cpfFuncionario, $cpfUsuario, $cod_livros) {
-        Emprestimo::realizar($cpfFuncionario, $cpfUsuario, $cod_livros);
-        self::carregar();
+        $Emp = Emprestimo::realizar($cpfFuncionario, $cpfUsuario, $cod_livros);
+
+            //self::carregar();
+            header('Content-Type: application/json');
+            echo json_encode($Emp);
+
     }
 
 
@@ -49,5 +54,3 @@ class RealizarEmpController{
 
 ?>
 
-</div>
-<script type="text/javascript" src="/Biblioteca/views/assets/js/realizarEmprestimo.js"></script>

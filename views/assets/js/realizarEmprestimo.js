@@ -22,31 +22,23 @@ $(document).ready(function () {
                 cmd: cmd
             },
             beforeSend: function () {
-                $('.main').html('');
                 $('#Caregando').css("display", "block");
             },
             success: function (response) {
-                $('.main').html(response);
+                console.log(response);
                 $('#Caregando').css("display", "none");
-                if (response == false) {
-                    $("#cpf_usuario").mask('000.000.000-00');
-                    $("#Fail").html("Senha Incorreta ou Usuario Inexistente");
-                    $("#Entrar").prop("disabled", false);
-                    $('#Caregando').css("display", "none");
-
-                } else if (response == true) {
-                    location.replace('/Biblioteca');
+                $("#cpf_usuario").mask('000.000.000-00');
+                if (response[0] == 0000) {
+                    MensagemRetorno('Emprestimo', 'Emprestimo realizado com sucesso')
+                    $("#cpf_usuario").val('');
+                    selected = [];
+                    $('#tabela_livros tr').removeClass("selected");
                 } else {
-                    $("#cpf_usuario").mask('000.000.000-00');
-                    $("#Fail").html("Ocorreu um erro no sistema, tente novamente");
-                    $("#Entrar").prop("disabled", false);
-                    $('#Caregando').css("display", "none");
+                    MensagemRetorno('Emprestimo', response[2])
                 }
             },
             error: function () {
                 $("#cpf_usuario").mask('000.000.000-00');
-                $("#Fail").html("Ocorreu um erro no sistema, tente novamente");
-                $("#Entrar").prop("disabled", false);
                 $('#Caregando').css("display", "none");
             }
         });
@@ -57,6 +49,7 @@ $(document).ready(function () {
 
 var selected = [];
 function select(cod) {
+    console.log();
     let id = 'row_' + cod;
     let el = document.getElementById(id);
     if (selected.includes(cod)) {
@@ -65,6 +58,11 @@ function select(cod) {
     } else {
         selected.push(cod);
         el.classList.add('selected');
+    }
+    if (selected.length == 0) {
+        $('#Buscar').attr("disabled", true);
+    } else {
+        $('#Buscar').removeAttr("disabled");
     }
 }
 

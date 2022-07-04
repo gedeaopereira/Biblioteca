@@ -38,7 +38,7 @@ class Banco
             $stmt->execute($params);
             return $stmt;
         } catch (PDOException $e) {
-            print_r($e);
+            //print_r($e);
             return $stmt;
         }
     }
@@ -50,12 +50,9 @@ class Banco
 
         $query = 'INSERT INTO ' . $this->table . '(' . implode(',', $fields) . ') values (' . implode(',', $binds) . ')';
         $valido = $this->execute($query, array_values($values));
-        if ($valido->errorInfo()[0] > 0) {
-            print_r($valido->errorInfo());
-            return $valido->errorInfo();
-        } else {
-            return $this->conn->lastInsertId();
-        }
+        $retorno['id'] = $this->conn->lastInsertId();
+        $retorno['erro'] = $valido->errorInfo();
+        return $retorno;
     }
 
     public function select($columns = [], $where = null, $params = [], $order = null, $limit = null, $group = null)
@@ -89,9 +86,9 @@ class Banco
         return $this->execute($query, array_values($values));
     }
 
-    public function removefunuser($values,$params=[])
+    public function removefunuser($values, $params = [])
     {
         $query = 'DELETE FROM ' .  $this->table . ' where cpf = ' . array_values($values)[0];
-        return $this->execute($query,$params);
+        return $this->execute($query, $params);
     }
 }
