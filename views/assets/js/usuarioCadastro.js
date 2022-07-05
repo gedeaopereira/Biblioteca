@@ -103,7 +103,6 @@ function cadastrarUsuario() {
             $('#Caregando').css("display", "block");
         },
         success: function (response) {
-            console.log(response);
             $("#dadosUsuario .fechar").click();
             $('#conteudo').html(response);
             $('#Caregando').css("display", "none");

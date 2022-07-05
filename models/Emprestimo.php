@@ -1,6 +1,8 @@
 <?php
 require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/models/conn.php');
 require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/models/Livro.php');
+require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/models/Usuario.php');
+require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/models/Funcionario.php');
 
 class Emprestimo
 {

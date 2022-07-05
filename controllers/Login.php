@@ -10,7 +10,9 @@ class Login
     public function index()
     {
 
-        session_start();
+        if (!isset($_SESSION)) {
+            session_start();
+        }
 
         if (isset($_SESSION['login'])) {
             $login = $_SESSION['login'];
@@ -75,9 +77,9 @@ class Login
                 case 'usuarios':
                     require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/controllers/UsuarioController.php');
                     break;
-                    case 'funcionarios':
-                        require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/controllers/FuncionarioController.php');
-                        break;
+                case 'funcionarios':
+                    require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/controllers/FuncionarioController.php');
+                    break;
                 default:
                     $_COOKIE['titulo'] = 'Sistema de Bibliotecas';
                     require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/views/include/header.php');

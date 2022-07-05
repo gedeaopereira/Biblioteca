@@ -41,7 +41,6 @@ $(document).ready(function () {
                     tabeladelivros.clear().destroy();
 
                     livros.forEach(function (livro) {
-                        console.log(livro);
                         $('.livrosDisponiveis').append('<tr onclick="select(' + livro.codigo + ')" id="row_' + livro.codigo + '"><td class="codigo">' + livro.codigo + '</td><td class="titulo">' + livro.titulo + '</td><td> ' + livro.editora + '</td><td> ' + livro.ano + '</td><td> ' + livro.edicao + '</td><td> ' + livro.genero + '</td><td> ' + livro.autor + '</td></tr>')
                     });
 
@@ -72,7 +71,6 @@ $(document).ready(function () {
 
 var selected = [];
 function select(cod, nome = null) {
-    console.log();
     let id = 'row_' + cod;
     let el = document.getElementById(id);
     if (selected.includes(cod)) {

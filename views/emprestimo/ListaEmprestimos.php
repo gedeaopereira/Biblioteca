@@ -2,7 +2,10 @@
 require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/models/Usuario.php');
 require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/models/Funcionario.php');
 $emps = $_COOKIE['emps'];
-session_start();
+if(!isset($_SESSION)) 
+    { 
+        session_start(); 
+    } 
 $login = $_SESSION['login'];
 ?>
 

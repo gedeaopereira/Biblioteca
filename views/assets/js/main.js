@@ -44,7 +44,6 @@ function Login() {
             $('#Caregando').css("display", "block");
         },
         success: function (response) {
-            console.log(response);
             if (response == false) {
                 $("#cpf").mask('000.000.000-00');
                 $("#Fail").html("Senha Incorreta ou Usuario Inexistente");

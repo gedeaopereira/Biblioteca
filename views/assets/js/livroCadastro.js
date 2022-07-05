@@ -120,7 +120,6 @@ function cadastrarLivro() {
             $('#Caregando').css("display", "block");
         },
         success: function (response) {
-            console.log(response);
             $("#dadosLivro .fechar").click();
             $('#conteudo').html(response);
             $('#Caregando').css("display", "none");

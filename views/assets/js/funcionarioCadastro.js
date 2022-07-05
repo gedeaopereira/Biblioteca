@@ -103,7 +103,6 @@ function cadastrarFuncionario() {
             $('#Caregando').css("display", "block");
         },
         success: function (response) {
-            console.log(response);
             $("#dadosFuncionario .fechar").click();
             $('#conteudo').html(response);
             $('#Caregando').css("display", "none");

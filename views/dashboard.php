@@ -2,6 +2,10 @@
 
 require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/models/Usuario.php');
 require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/models/Funcionario.php');
+if(!isset($_SESSION)) 
+    { 
+        session_start(); 
+    } 
 ?>
 
 <main class="container" id="conteudo">

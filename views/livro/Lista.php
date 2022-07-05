@@ -1,7 +1,10 @@
 <?php $autor = $_COOKIE['autor'];
 require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/models/Usuario.php');
 require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/models/Funcionario.php');
-session_start();
+if(!isset($_SESSION)) 
+    { 
+        session_start(); 
+    } 
 $login = $_SESSION['login'];
 ?>
 <?php if (is_a($login, "Funcionario")) { ?>
