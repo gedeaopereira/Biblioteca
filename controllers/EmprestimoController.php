@@ -49,13 +49,18 @@ class EmpController
 
     public function registrarDevolucao($codigo, $cpf)
     {
-        $emps = Emprestimo::registrarDevolucao($codigo);
-
-        self::listar($cpf);
+        $emps['error'] = Emprestimo::registrarDevolucao($codigo)->errorInfo();
+        $emps['emps'] = Emprestimo::getByCpf($cpf);
+        header('Content-Type: application/json');
+        echo json_encode($emps);
+        //self::listar($cpf);
     }
     public function renovar($codigo, $cpf)
     {
-        $emps = Emprestimo::renovacao($codigo);
-        self::listar($cpf);
+        $emps['error'] = Emprestimo::renovacao($codigo)->errorInfo();
+        $emps['emps'] = Emprestimo::getByCpf($cpf);
+        header('Content-Type: application/json');
+        echo json_encode($emps);
+        //self::listar($cpf);
     }
 }

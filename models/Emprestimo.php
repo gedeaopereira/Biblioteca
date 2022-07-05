@@ -60,7 +60,7 @@ class Emprestimo
     {
         $where = 'usuario_cpf = ?';
         $params = array($cpf);
-        $order = 'datainicio DESC,codigo DESC ';
+        $order = 'datainicio DESC, codigo DESC ';
         $emps = (new Banco('emprestimo join funcionario on cpf = funcionario_cpf'))
 
             ->select(where: $where, params: $params, order: $order)
@@ -87,13 +87,13 @@ class Emprestimo
     public static function registrarDevolucao($codigo)
     {
         $emp = self::getFromCodigo($codigo);
-        $emp->devolver();
+        return $emp->devolver();
     }
 
     public static function renovacao($codigo)
     {
         $emp = self::getFromCodigo($codigo);
-        $emp->renovar();
+        return $emp->renovar();
     }
 
     public static function realizar($funcionarioCpf, $usuarioCpf, $codigosLivros)
@@ -135,9 +135,8 @@ class Emprestimo
         $dataDevolucao = $now->format('Y-m-d');
         $where = 'codigo = ?';
         $params = array($this->codigo);
-        $emp = (new Banco('emprestimo'))
-            ->update(columns: ['datadevolucao'], values: [$dataDevolucao], where: $where, params: $params)
-            ->fetch();
+        return (new Banco('emprestimo'))
+            ->update(columns: ['datadevolucao'], values: [$dataDevolucao], where: $where, params: $params);
     }
 
     public function renovar()
@@ -145,8 +144,7 @@ class Emprestimo
         $dataExpiracao = $this->dataExpiracao->add(new DateInterval('P7D'))->format('Y-m-d');
         $where = 'codigo = ?';
         $params = array($this->codigo);
-        $emp = (new Banco('emprestimo'))
-            ->update(columns: ['dataexpiracao'], values: [$dataExpiracao], where: $where, params: $params)
-            ->fetch();
+        return (new Banco('emprestimo'))
+            ->update(columns: ['dataexpiracao'], values: [$dataExpiracao], where: $where, params: $params);
     }
 }

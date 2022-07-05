@@ -141,3 +141,11 @@ function openCatalogoLivros() {
     let c_url = url + "views/livro/Lista.php";
     $("main").load(c_url);
 }
+
+function dataFormatada(data) {
+    data = new Date(data.date);
+    dia = data.getDate().toString().padStart(2, '0');
+    mes = (data.getMonth() + 1).toString().padStart(2, '0');
+    ano = data.getFullYear();
+    return dia + "/" + mes + "/" + ano;
+}

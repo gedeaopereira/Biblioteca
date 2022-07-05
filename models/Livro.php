@@ -83,7 +83,7 @@ class Livro
         $livros = array();
         foreach ($livros_array as $livro) {
             $livros[] = new Livro(
-                $livro['codigo'],
+                $livro['livro_codigo'],
                 $livro['titulo'],
                 $livro['ano'],
                 $livro['editora'],
@@ -127,7 +127,7 @@ class Livro
     {
         $table = 'livro';
         $where = 'codigo = ?';
-        (new Banco($table))
+        return (new Banco($table))
             ->update(columns: array_keys($dados), values: array_values($dados), where: $where, params: [$dados['codigo']]);
     }
 

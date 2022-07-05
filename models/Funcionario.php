@@ -102,7 +102,7 @@ class Funcionario
         unset($dados['cpfOld']);
         $table = 'funcionario';
         $where = 'cpf = ?';
-        (new Banco($table))
+        return (new Banco($table))
             ->update(columns: array_keys($dados), values: array_values($dados), where: $where, params: [$cpfOld]);
     }
 

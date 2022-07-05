@@ -78,6 +78,7 @@ class Banco
 
         $query = 'update ' .  $this->table . ' set ' . $update . ' ' . $where . ';';
         return $this->execute($query, $params);
+        
     }
 
     public function remove($values)
