@@ -68,6 +68,17 @@ if(!isset($_SESSION))
                     </div>
                 </div>
 
+                <div class="col-md-4">
+                    <div class="card">
+                        <i class="fa-solid fa-briefcase"></i>
+                        <div onclick="Navegacao('autores')" class="card-body">
+                            <a href="#" class="card-link">
+                                Autores
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
             </div>
         <?php } ?>
     </div>

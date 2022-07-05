@@ -80,6 +80,9 @@ class Login
                 case 'funcionarios':
                     require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/controllers/FuncionarioController.php');
                     break;
+                case 'autores':
+                    require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/controllers/AutorController.php');
+                    break;
                 default:
                     $_COOKIE['titulo'] = 'Sistema de Bibliotecas';
                     require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/views/include/header.php');

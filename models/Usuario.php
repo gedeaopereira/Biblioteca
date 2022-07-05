@@ -119,8 +119,8 @@ class Usuario
         $table = 'usuario';
 
         $retorno = (new Banco($table))->removefunuser($Dados);
-        //print_r($retorno->errorInfo());
-        //print_r($retorno);
+        print_r($retorno->errorInfo());
+        print_r($retorno);
     }
 
     public static function usuarioBycpf($campo)
