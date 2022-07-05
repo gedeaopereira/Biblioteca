@@ -1,6 +1,7 @@
+var tabeladelivros;
 $(document).ready(function () {
 
-    $('#tabela_livros').DataTable({
+    tabeladelivros = $('#tabela_livros').DataTable({
         "language": {
             "sUrl": "//cdn.datatables.net/plug-ins/1.12.1/i18n/pt-BR.json"
         }
@@ -25,17 +26,39 @@ $(document).ready(function () {
                 $('#Caregando').css("display", "block");
             },
             success: function (response) {
-                console.log(response);
-                $('#Caregando').css("display", "none");
+
+                livros = response['livros']
+                response = response['Emp'];
+
                 $("#cpf_usuario").mask('000.000.000-00');
                 if (response[0] == 0000) {
                     MensagemRetorno('Emprestimo', 'Emprestimo realizado com sucesso')
                     $("#cpf_usuario").val('');
                     selected = [];
                     $('#tabela_livros tr').removeClass("selected");
+                    $('.livrosSelecionados').html('');
+
+                    tabeladelivros.clear().destroy();
+
+                    livros.forEach(function (livro) {
+                        console.log(livro);
+                        $('.livrosDisponiveis').append('<tr onclick="select(' + livro.codigo + ')" id="row_' + livro.codigo + '"><td class="codigo">' + livro.codigo + '</td><td class="titulo">' + livro.titulo + '</td><td> ' + livro.editora + '</td><td> ' + livro.ano + '</td><td> ' + livro.edicao + '</td><td> ' + livro.genero + '</td><td> ' + livro.autor + '</td></tr>')
+                    });
+
+
+                    tabeladelivros = $('#tabela_livros').DataTable({
+                        "language": {
+                            "sUrl": "//cdn.datatables.net/plug-ins/1.12.1/i18n/pt-BR.json"
+                        }
+                    });
+
+
+                    $('#Caregando').css("display", "none");
                 } else {
+                    $('#Caregando').css("display", "none");
                     MensagemRetorno('Emprestimo', response[2])
                 }
+
             },
             error: function () {
                 $("#cpf_usuario").mask('000.000.000-00');
@@ -48,7 +71,7 @@ $(document).ready(function () {
 });
 
 var selected = [];
-function select(cod) {
+function select(cod, nome = null) {
     console.log();
     let id = 'row_' + cod;
     let el = document.getElementById(id);
@@ -64,5 +87,10 @@ function select(cod) {
     } else {
         $('#Buscar').removeAttr("disabled");
     }
-}
+    selected.sort();
+    $('.livrosSelecionados').html('');
+    $('.selected').each(function () {
+        $('.livrosSelecionados').append('<tr><td>' + $(this).find('.codigo').text() + '</td><td> ' + $(this).find('.titulo').text() + '</td></tr>')
+    });
 
+}

@@ -1,17 +1,63 @@
 <main class="container" id="conteudo">
-    <a onclick="Navegacao('emprestimos')" class="btn btn-primary">
-        Lista de Empréstimos
-    </a>
-    <a onclick="Navegacao('carregarEmprestimos')" class="btn btn-primary">
-        Realizar Empréstimo
-    </a>
-    <a onclick="Navegacao('livros')" class="btn btn-primary">
-        Livros
-    </a>
-    <a onclick="Navegacao('usuarios')" class="btn btn-primary">
-        Usuarios
-    </a>
-    <a onclick="Navegacao('funcionarios')" class="btn btn-primary">
-        Funcionarios
-    </a>
+    <div class="container-fluid dashboard text-center m-4 p-4 shadow">
+        <div class="row mb-4 justify-content-md-center">
+            <div class="col-md-4">
+                <div class="card">
+                    <i class="fa-solid fa-list-check"></i>
+                    <div onclick="Navegacao('emprestimos')" class="card-body">
+                        <a  href="#" class="card-link">
+                            Lista de Empréstimos
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                <i class="fa-solid fa-book-medical"></i>
+                    <div onclick="Navegacao('carregarEmprestimos')" class="card-body">
+                        <a  href="#" class="card-link">
+                            Realizar Empréstimo
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card">
+                    <i class="fa-solid fa-book"></i>
+                    <div onclick="Navegacao('livros')" class="card-body">
+                        <a  href="#" class="card-link">
+                            Livros
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row justify-content-md-center">
+            <div class="col-md-4">
+                <div class="card">
+                    <i class="fa-solid fa-user-check"></i>
+                    <div onclick="Navegacao('usuarios')" class="card-body">
+                        <a  href="#" class="card-link">
+                            Usuarios
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card">
+                    <i class="fa-solid fa-briefcase"></i>
+                    <div onclick="Navegacao('funcionarios')" class="card-body">
+                        <a href="#" class="card-link">
+                            Funcionarios
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
 </main>

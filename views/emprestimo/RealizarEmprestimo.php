@@ -3,7 +3,7 @@
 $livros = $_COOKIE['livros'];
 ?>
 <h2>Selecione os livros desejados</h2>
-<table id="tabela_livros" class="display shadow p-3">
+<table id="tabela_livros" class="table table-sm display shadow p-3">
     <thead>
         <tr>
             <th>Código</th>
@@ -16,11 +16,11 @@ $livros = $_COOKIE['livros'];
 
         </tr>
     </thead>
-    <tbody>
+    <tbody class="livrosDisponiveis">
         <?php foreach ($livros as $livro) { ?>
             <tr onclick="select(<?php echo $livro->codigo ?>)" id="row_<?php echo $livro->codigo ?>">
-                <td><?php echo $livro->codigo ?></td>
-                <td><?php echo $livro->titulo ?></td>
+                <td class="codigo"><?php echo $livro->codigo ?></td>
+                <td class="titulo"><?php echo $livro->titulo ?></td>
                 <td><?php echo $livro->editora ?></td>
                 <td><?php echo $livro->ano ?></td>
                 <td><?php echo $livro->edicao ?></td>
@@ -32,11 +32,23 @@ $livros = $_COOKIE['livros'];
     </tbody>
 </table>
 <div class="row shadow-lg p-3">
-    <div class="col-md-3">
+    <div class="col-md-9">
+        <h4>Livros Selecionados</h4>
+        <table class="table table-sm table-striped">
+            <thead class="thead-dark">
+                <th>Código</th>
+                <th>Título</th>
+            </thead>
+            <tbody class="livrosSelecionados">
+
+            </tbody>
+        </table>
+    </div>
+    <div class="col-md-3 mt-5">
         <form id="realizarEmprestimo">
             <div class="form-group my-3">
                 <label for="cpf">Insira o CPF do Usuário</label>
-                <input type="text" class="form-control" id="cpf_usuario" placeholder="123.456.789.99" data-mask-for-cpf>
+                <input type="text" class="form-control" id="cpf_usuario" placeholder="123.456.789.99" data-mask-for-cpf required>
             </div>
             <button type="submit" disabled id="Buscar" class="btn btn-success">Realizar</button>
         </form>
