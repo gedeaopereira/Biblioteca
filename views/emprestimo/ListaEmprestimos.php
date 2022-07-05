@@ -20,8 +20,9 @@ $login = $_SESSION['login'];
                 <?php if (is_a($login, "Funcionario")) { ?>
                     <p class="col"><strong>Devolução</strong></p>
                     <p class="col"><strong>Renovação</strong></p>
-                    <p class="col"></p>
                 <?php } ?>
+                <p class="col"></p>
+
             </div>
         </li>
     <?php } else { ?>
