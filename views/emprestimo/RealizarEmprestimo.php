@@ -33,7 +33,7 @@ $livros = $_COOKIE['livros'];
 </table>
 <div class="row shadow-lg p-3">
     <h4>Dados do Empréstimo</h4>
-    <div class="col-md-9">
+    <div class="col-md-9 shadow">
         <h5>Livros Selecionados</h5>
         <table class="table table-sm table-striped">
             <thead class="thead-dark">
@@ -45,7 +45,7 @@ $livros = $_COOKIE['livros'];
             </tbody>
         </table>
     </div>
-    <div class="col-md-3 mt-5">
+    <div class="col-md-3 shadow">
         <form id="realizarEmprestimo">
             <div class="form-group my-3">
                 <label for="cpf">Insira o CPF do Usuário</label>

@@ -27,13 +27,13 @@ select option[disabled] {
     color: #f00;
 }
 
-i {
+.dashboard i {
     margin: 20px;
     font-size: 4rem;
     color: green;
 }
 
-.dashboard  .card-body {
+.dashboard .card-body {
     background: #008000b8;
     cursor: pointer;
 }

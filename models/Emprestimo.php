@@ -58,7 +58,7 @@ class Emprestimo
     {
         $where = 'usuario_cpf = ?';
         $params = array($cpf);
-        $order = 'datainicio DESC';
+        $order = 'datainicio DESC,codigo DESC ';
         $emps = (new Banco('emprestimo join funcionario on cpf = funcionario_cpf'))
 
             ->select(where: $where, params: $params, order: $order)
