@@ -32,8 +32,9 @@ $livros = $_COOKIE['livros'];
     </tbody>
 </table>
 <div class="row shadow-lg p-3">
+    <h4>Dados do Empréstimo</h4>
     <div class="col-md-9">
-        <h4>Livros Selecionados</h4>
+        <h5>Livros Selecionados</h5>
         <table class="table table-sm table-striped">
             <thead class="thead-dark">
                 <th>Código</th>
