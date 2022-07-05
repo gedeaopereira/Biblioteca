@@ -1,5 +1,9 @@
 <?php
+require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/models/Usuario.php');
+require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/models/Funcionario.php');
 $emps = $_COOKIE['emps'];
+session_start();
+$login = $_SESSION['login'];
 ?>
 
 <ul class="list-group text-center small">
@@ -11,9 +15,11 @@ $emps = $_COOKIE['emps'];
                 <p class="col"><strong>Data Devolução</strong></p>
                 <p class="col"><strong>Situação</strong></p>
                 <p class="col"><strong>Funcionário</strong></p>
-                <p class="col"><strong>Devolução</strong></p>
-                <p class="col"><strong>Renovação</strong></p>
-                <p class="col"></p>
+                <?php if (is_a($login, "Funcionario")) { ?>
+                    <p class="col"><strong>Devolução</strong></p>
+                    <p class="col"><strong>Renovação</strong></p>
+                    <p class="col"></p>
+                <?php } ?>
             </div>
         </li>
     <?php } else { ?>
@@ -36,20 +42,22 @@ $emps = $_COOKIE['emps'];
                                 ?></p>
                 <p class="col"><?php echo $emp->getSituacao(); ?></p>
                 <p class="col"><?php echo $emp->funcionarioNome; ?></p>
-                <div class="col">
-                    <?php if ($emp->dataDevolucao == null) { ?>
-                        <button class="btn btn-success" onclick="registrarDevolucao(<?php echo $emp->codigo . ', ' . $emp->usuarioCpf; ?>)">Devolver</button>
-                    <?php } ?>
-                </div>
-                <div class="col">
-                    <?php if ($emp->dataDevolucao == null) { ?>
-                        <button class="btn btn-success" onclick="renovar(<?php echo $emp->codigo . ', ' . $emp->usuarioCpf; ?>)">Renovar</button>
-                    <?php } ?>
-                </div>
+                <?php if (is_a($login, "Funcionario")) { ?>
+                    <div class="col">
+                        <?php if ($emp->dataDevolucao == null) { ?>
+                            <button class="btn btn-success" onclick="registrarDevolucao(<?php echo $emp->codigo . ', ' . $emp->usuarioCpf; ?>)">Devolver</button>
+                        <?php } ?>
+                    </div>
+                    <div class="col">
+                        <?php if ($emp->dataDevolucao == null) { ?>
+                            <button class="btn btn-success" onclick="renovar(<?php echo $emp->codigo . ', ' . $emp->usuarioCpf; ?>)">Renovar</button>
+                        <?php } ?>
+                    </div>
+                <?php } ?>
                 <div class="col">
                     <button class="btn btn-primary" type="button" onclick="toggleLivros('livros<?php echo $emp->codigo ?>')">
                         <i class="fa-solid fa-angle-down"></i>
-                    </button>       
+                    </button>
 
 
                 </div>

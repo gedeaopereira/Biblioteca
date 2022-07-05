@@ -15,19 +15,24 @@ require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/models/Funcionario.php');
                 <li class="nav-item active">
                     <a class="nav-link" href="#" onclick="Navegacao('emprestimos')">Lista de Empréstimos</span></a>
                 </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="#" onclick="Navegacao('carregarEmprestimos')">Realizar Empréstimo</a>
-                </li>
+                <?php
+                if (is_a($login, "Funcionario")) { ?>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="Navegacao('carregarEmprestimos')">Realizar Empréstimo</a>
+                    </li>
+                <?php } ?>
                 <li class="nav-item">
                     <a class="nav-link" href="#" onclick="Navegacao('livros')">Livros</a>
                 </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="#" onclick="Navegacao('usuarios')">Usuários</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="#" onclick="Navegacao('funcionarios')">Funcionários</a>
-                </li>
-
+                <?php
+                if (is_a($login, "Funcionario")) { ?>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="Navegacao('usuarios')">Usuários</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="Navegacao('funcionarios')">Funcionários</a>
+                    </li>
+                <?php } ?>
                 <div class="d-flex mx-3 align-items-center nav-item text-light">
                     <?php
                     if (is_a($login, "Funcionario")) {
