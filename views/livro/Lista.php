@@ -3,8 +3,6 @@ require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/models/Usuario.php');
 require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/models/Funcionario.php');
 session_start();
 $login = $_SESSION['login'];
-print_r($login);
-
 ?>
 <?php if (is_a($login, "Funcionario")) { ?>
     <div class="row shadow m-4 p-2">
