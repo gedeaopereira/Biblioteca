@@ -92,4 +92,10 @@ class Banco
         $query = 'DELETE FROM ' .  $this->table . ' where cpf = ' . array_values($values)[0];
         return $this->execute($query, $params);
     }
+
+    public function removeautor($values, $params = [])
+    {
+        $query = 'DELETE FROM ' .  $this->table . ' where codigo = ' . array_values($values)[0];
+        return $this->execute($query, $params);
+    }
 }

@@ -22,31 +22,31 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Cancelar</button>
-                <button id="" type="button" class="btn btn-success dadosAutor">Cadastrar</button>
+                <button id="" type="button" class="btn btn-success dadosAutor"></button>
             </div>
         </div>
     </div>
 </div>
 
-<div class="modal fade" id="removerAutor" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="removerAutor" aria-hidden="true">
+<div class="modal fade" id="removerAutor" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="removerAutorLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="removerUsuarioLabel">Certeza que deseja remover o autor?</h5>
+                <h5 class="modal-title" id="removerAutorLabel">Certeza que deseja remover o autor "<span class="NomeAutor"></span>"?</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-success" data-bs-dismiss="modal">Cancelar</button>
-                <button id="" type="button" data-bs-dismiss="modal" class="btn btn-danger removerAutorConfirmarBnt">Confirmar</button>
+                <button id="" type="button" data-bs-dismiss="modal" class="btn btn-danger removerAutorComfirmarBnt">Confirmar</button>
             </div>
         </div>
     </div>
 </div>
 <div class="row m-3">
-    <?php $autores = $_COOKIE['autores']; ?>
-    <h4><?php echo count($autores); ?> autor(s) listados</h4>
+    <?php $autors = $_COOKIE['autors']; ?>
+    <h4><?php echo count($autors); ?> autor(es) listados</h4>
     <?php
-    foreach ($autores as $autor) {
+    foreach ($autors as $autor) {
     ?>
         <div class="col-md-6">
             <div class="card mb-4">
@@ -54,12 +54,12 @@
                     <h5 class="card-title"><?php echo $autor->nome; ?></h5>
                     <div class="row">
                         <div class="col-lg-12 mb-1">
-                            <strong>Código: </strong>
-                            <span class="cpfspan"><?php echo $autor->codigo; ?></span>
+                            <strong>codigo: </strong>
+                            <span class="codigospan"><?php echo $autor->codigo; ?></span>
                         </div>
                     </div>
                     <a data-bs-toggle="modal" nome="<?php echo $autor->nome ?>" codigo="<?php echo $autor->codigo ?>" data-bs-target="#removerAutor" class="btn btn-danger removerAutorbnt">Remover</a>
-                    <a data-bs-toggle="modal" data-bs-target="#dadosAutor" cpf="<?php echo $autor->codigo ?>" class="btn btn-primary editarAutorbnt">Editar</a>
+                    <a data-bs-toggle="modal" data-bs-target="#dadosAutor" codigo="<?php echo $autor->codigo ?>" class="btn btn-primary editarAutorbnt">Editar</a>
                 </div>
             </div>
         </div>

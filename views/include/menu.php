@@ -32,6 +32,9 @@ require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/models/Funcionario.php');
                     <li class="nav-item">
                         <a class="nav-link" href="#" onclick="Navegacao('funcionarios')">Funcionários</a>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="Navegacao('autores')">Autores</a>
+                    </li>
                 <?php } ?>
                 <div class="d-flex mx-3 align-items-center nav-item text-light">
                     <?php

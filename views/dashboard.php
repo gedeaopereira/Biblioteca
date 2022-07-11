@@ -2,10 +2,9 @@
 
 require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/models/Usuario.php');
 require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/models/Funcionario.php');
-if(!isset($_SESSION)) 
-    { 
-        session_start(); 
-    } 
+if (!isset($_SESSION)) {
+    session_start();
+}
 ?>
 
 <main class="container" id="conteudo">
@@ -70,7 +69,7 @@ if(!isset($_SESSION))
 
                 <div class="col-md-4">
                     <div class="card">
-                        <i class="fa-solid fa-briefcase"></i>
+                        <i class="fa-solid fa-address-book"></i>
                         <div onclick="Navegacao('autores')" class="card-body">
                             <a href="#" class="card-link">
                                 Autores

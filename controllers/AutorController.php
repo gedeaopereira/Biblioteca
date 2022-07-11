@@ -19,26 +19,25 @@ if (isset($_POST['cmd'])) {
             break;
 
         case 'cadastrar':
-            $ControlAutor->cadastrar($_POST['Dados']);
+            $controlAutor->cadastrar($_POST['Dados']);
             break;
         case 'remover':
-            $ControlAutor->remover($_POST['Dados']);
+            $controlAutor->remover($_POST['Dados']);
             break;
         case 'alterar':
-            $ControlAutor->alterar($_POST['Dados']);
+            $controlAutor->alterar($_POST['Dados']);
             break;
-        case 'autorByCodigo':
-            $ControlAutor->autorBycodigo($_POST['Dados']);
+        case 'AutorByCodigo':
+            $controlAutor->AutorByCodigo($_POST['Dados']);
             break;
-
     }
 } else {
     $cmd = null;
-    $ControlAutor->listar();
+    $controlAutor->listar();
 }
 
 
-class AutorController
+class autorController
 {
 
     public function carregar()
@@ -46,10 +45,15 @@ class AutorController
         require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/views/autor/Filtro.php');
     }
 
-    public function listar()
+    public function listar($data = null)
     {
-        $autores = Autor::fetchAll();
-        $_COOKIE['autores'] = $autores;
+        if (is_null($data)) {
+            $autors = Autor::fetchAll();
+        } else {
+            $autors = Autor::filter($data);
+        }
+
+        $_COOKIE['autors'] = $autors;
         require_once($_SERVER['DOCUMENT_ROOT'] . '/Biblioteca/views/autor/Lista.php');
     }
 
@@ -77,11 +81,10 @@ class AutorController
         self::carregar();
     }
 
-    public function autorBycodigo($Dados)
+    public function AutorByCodigo($Dados)
     {
-        $autor = Autor::getByCodigo($Dados);
+        $autor = Autor::AutorByCodigo($Dados);
         header('Content-Type: application/json');
         echo json_encode($autor);
     }
-
 }
