@@ -14,6 +14,7 @@
                         <input type="text" class="form-control" id="cpf" placeholder="CPF" data-mask-for-cpf>
                     </div>
                     <div class="form-group">
+                    <i class="fa-solid fa-lock"></i>
                         <label for="senha">Senha</label>
                         <input type="password" class="form-control" id="senha" placeholder="Senha">
                     </div>
